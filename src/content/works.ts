@@ -101,20 +101,20 @@ const shot = (id: string, part: "arriba" | "seccion") =>
 
 export const workSites: WorkSite[] = [
   {
-    id: "amana-restaurant",
-    name: "Amana",
-    sector: "Restaurante",
-    url: "https://amana-restaurant.vercel.app",
-    top: shot("amana-restaurant", "arriba"),
-    section: shot("amana-restaurant", "seccion"),
+    id: "el-grill",
+    name: "El Grill",
+    sector: "Restaurante y parrilla",
+    url: "https://nuvro-el-grill.vercel.app",
+    top: shot("el-grill", "arriba"),
+    section: shot("el-grill", "seccion"),
   },
   {
-    id: "soda-la-abuela",
-    name: "Soda La Abuela",
-    sector: "Soda",
-    url: "https://soda-la-abuela.vercel.app",
-    top: shot("soda-la-abuela", "arriba"),
-    section: shot("soda-la-abuela", "seccion"),
+    id: "glacia-pop",
+    name: "Glacia Pop",
+    sector: "Heladería",
+    url: "https://nuvro-helados.vercel.app",
+    top: shot("glacia-pop", "arriba"),
+    section: shot("glacia-pop", "seccion"),
   },
   {
     id: "kingkong-barber-shop",
@@ -166,10 +166,10 @@ export const workMenus: WorkSite[] = [
     section: shot("cantaritos", "seccion"),
   },
   {
-    id: "lacatrina-azul-website",
-    name: "La Catrina Azul",
-    sector: "Cocina mexicana",
-    url: "https://lacatrina-azul-website.vercel.app",
-    section: shot("lacatrina-azul-website", "seccion"),
+    id: "mirador-tiquicia",
+    name: "Mirador Tiquicia",
+    sector: "Cocina típica costarricense",
+    url: "https://mirador-tiquicia-demo.vercel.app/#menu",
+    section: shot("mirador-tiquicia", "seccion"),
   },
 ];
