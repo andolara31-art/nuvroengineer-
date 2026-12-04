@@ -2099,3 +2099,55 @@ main :is(h1, h2):not(.corp-sr-only):not(.craft-sample-site *),
     font-size: 14px;
   }
 }
+
+/* ---------- Portada: caminos por problema ---------- */
+.hero-paths {
+  display: grid;
+  gap: 8px;
+  margin-top: 28px;
+  max-width: 480px;
+}
+
+.hero-paths > p {
+  margin: 0 0 2px;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.hero-paths a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  min-height: 48px;
+  padding: 10px 14px;
+  background: rgba(255, 255, 255, 0.1);
+  color: #fff;
+  border: 3px solid #fff;
+  font-size: 16px;
+  font-weight: 700;
+  transition: background-color 140ms ease;
+}
+
+.hero-paths a:hover {
+  background: var(--brand-yellow);
+  color: var(--brand-ink);
+  border-color: var(--brand-ink);
+}
+
+.hero-paths a:focus-visible {
+  outline: 4px solid var(--brand-yellow);
+  outline-offset: 3px;
+}
+
+.craft-hero h1 {
+  font-size: clamp(44px, 5.2vw, 80px);
+}
+
+@media (max-width: 600px) {
+  .craft-hero h1 {
+    font-size: clamp(38px, 10.6vw, 46px);
+  }
+}

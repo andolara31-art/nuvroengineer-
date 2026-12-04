@@ -99,14 +99,16 @@ for (const file of files) {
       "proceso",
       "preguntas",
       "contacto",
-      "ejemplo-mesa",
+      "asi-lo-resolvimos",
+      "pedidos-whatsapp",
     ])
       assert.ok(
         html.includes(`id="${anchor}"`),
         `Falta la sección enlazada #${anchor} en la portada`,
       );
-    assert.match(html, /Ejemplo interactivo/);
-    assert.match(html, /negocio ficticio/);
+    assert.match(html, /Así lo resolvimos/);
+    assert.match(html, /entrega-antes-600\.webp/);
+    assert.match(html, /entrega-despues-600\.webp/);
   }
   if (route === "/") {
     assert.match(html, /Ejemplo · marca ficticia/, "Faltan rótulos de ejemplo");

@@ -14,6 +14,8 @@ const DEFAULT_MESSAGE = "Hola NUVRO, quiero conversar sobre mi negocio.";
 
 const sectionMessages: Record<string, string> = {
   trabajos: "Hola NUVRO, vi sus trabajos y quiero algo así para mi negocio.",
+  "pedidos-whatsapp":
+    "Hola, vendo ropa por WhatsApp y quiero ordenar mis pedidos",
   "que-necesito":
     "Hola NUVRO, quiero que me orienten sobre qué necesita mi negocio.",
   proceso: "Hola NUVRO, quiero saber cómo empezar un proyecto con ustedes.",

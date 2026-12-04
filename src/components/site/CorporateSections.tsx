@@ -5,6 +5,7 @@ import HowWeWork from "./HowWeWork";
 import NeedFinder from "./NeedFinder";
 import TornEdge from "./TornEdge";
 import WorksSection from "./WorksSection";
+import OrdersWhatsApp from "./OrdersWhatsApp";
 import "./corporate-sections.css";
 
 /* Preguntas de alguien que no sabe nada de tecnología */
@@ -61,6 +62,10 @@ export default function CorporateSections() {
     <div className="corp-content">
       <Suspense fallback={null}>
         <WorksSection />
+      </Suspense>
+
+      <Suspense fallback={null}>
+        <OrdersWhatsApp />
       </Suspense>
 
       <Suspense fallback={null}>

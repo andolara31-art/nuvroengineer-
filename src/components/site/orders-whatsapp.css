@@ -1,0 +1,72 @@
+.orders-wa {
+  background: var(--brand-grain), var(--brand-paper-torn);
+}
+
+.orders-wa-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 48px;
+  align-items: start;
+}
+
+.orders-wa-lead {
+  max-width: 480px;
+  margin: 20px 0 14px;
+  color: var(--brand-muted);
+  font-size: 17px;
+  line-height: 1.65;
+}
+
+.orders-wa-points {
+  display: grid;
+  gap: 14px;
+  margin: 0 0 24px;
+  padding: 0;
+  list-style: none;
+}
+
+.orders-wa-points li {
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr);
+  gap: 14px;
+  align-items: start;
+  padding: 14px;
+  background: #fff;
+  border: 4px solid var(--brand-ink);
+  box-shadow: 5px 5px 0 var(--brand-ink);
+}
+
+.orders-wa-points strong {
+  display: block;
+  margin-bottom: 4px;
+  font-size: 17px;
+}
+
+.orders-wa-points li > span:last-child > span {
+  color: var(--brand-muted);
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+.orders-wa-cta {
+  width: 100%;
+}
+
+.orders-wa-preview {
+  margin: 12px 0 0;
+  color: var(--brand-muted);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.orders-wa-preview q {
+  color: var(--brand-ink);
+  font-weight: 600;
+}
+
+@media (max-width: 900px) {
+  .orders-wa-layout {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+}
