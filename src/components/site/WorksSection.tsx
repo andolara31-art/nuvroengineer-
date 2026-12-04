@@ -1,5 +1,5 @@
-import { useEffect, useState, type ReactNode } from "react";
-import { ArrowUpRight, RefreshCw } from "lucide-react";
+import { Suspense, lazy, useEffect, useState, type ReactNode } from "react";
+import { ArrowUpRight, RefreshCw, Sparkles } from "lucide-react";
 import {
   workMenus,
   workSites,
@@ -9,7 +9,6 @@ import {
 import { kissByMay } from "../../content/cases";
 import { VideoCard } from "./WorkMedia";
 import DeferredImg from "./DeferredImg";
-import { FlowApp, MenuApp, WebsiteApp } from "./DemoApps";
 import "./works.css";
 
 /*
@@ -25,6 +24,14 @@ const filters = [
   ["menus", "Menús QR"],
 ] as const;
 type Filter = (typeof filters)[number][0];
+
+/* Las demos se cargan solo cuando alguien las abre (no pesan en la portada) */
+const loadDemos = () => import("./DemoApps");
+const MenuApp = lazy(() => loadDemos().then((m) => ({ default: m.MenuApp })));
+const WebsiteApp = lazy(() =>
+  loadDemos().then((m) => ({ default: m.WebsiteApp })),
+);
+const FlowApp = lazy(() => loadDemos().then((m) => ({ default: m.FlowApp })));
 
 const demos = [
   {
@@ -78,7 +85,15 @@ function Playground() {
         ))}
       </div>
       <div className="n-play-stage" key={demo}>
-        <App />
+        <Suspense
+          fallback={
+            <p className="n-play-loading" role="status">
+              Cargando la demostración…
+            </p>
+          }
+        >
+          <App />
+        </Suspense>
         <a className="n-link" href={current.href}>
           {current.link} <ArrowUpRight size={16} aria-hidden="true" />
         </a>
@@ -360,8 +375,8 @@ export default function WorksSection() {
               Probalo <span className="b">vos.</span>
             </h3>
             <p>
-              Demostraciones interactivas con negocios y datos ficticios. No se
-              hacen pedidos ni se envían mensajes.
+              Escribí tu tipo de negocio y la IA arma la demo en segundos. Todo
+              es de ejemplo: no se hacen pedidos ni se envían mensajes.
             </p>
           </div>
           {playOpen ? (
@@ -372,7 +387,7 @@ export default function WorksSection() {
               className="n-btn n-btn-ghost"
               onClick={() => setPlayOpen(true)}
             >
-              Abrir las demostraciones
+              <Sparkles size={18} aria-hidden="true" /> Probar las demos con IA
             </button>
           )}
         </div>

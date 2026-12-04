@@ -68,6 +68,7 @@ const BLOCKERS = [
   ".svc-example",
   ".case-done li",
   ".case-frame",
+  ".ai-device",
 ].join(",");
 
 const SIZE = 56;

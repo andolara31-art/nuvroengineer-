@@ -362,3 +362,13 @@ button.n-shot {
 
 
 }
+
+.n-play-loading {
+  min-height: 560px;
+  margin: 0;
+  color: var(--muted);
+}
+
+.n-play-stage > .ai-demo + .n-link {
+  margin-top: 8px;
+}
