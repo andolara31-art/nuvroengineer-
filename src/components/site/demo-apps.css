@@ -6,13 +6,11 @@
   gap: 14px;
   margin: 18px 0;
   padding: 16px;
-  background:
-    radial-gradient(circle, #12121214 1.1px, transparent 1.5px) 0 0 / 10px 10px,
-    var(--brand-paper-torn);
-  border: 4px solid var(--brand-ink);
+  background: var(--brand-paper-torn);
+  border: 1px solid var(--line-2);
   border-radius: 18px;
-  box-shadow: 6px 6px 0 var(--brand-blue);
-  font-family: Inter, Arial, sans-serif;
+  box-shadow: var(--shadow-s);
+  font-family: Inter, "Inter Fallback", Arial, sans-serif;
   color: var(--brand-ink);
 }
 
@@ -33,7 +31,7 @@
   width: 38px;
   height: 38px;
   background: var(--brand-yellow);
-  border: 3px solid var(--brand-ink);
+  border: 1px solid var(--line-2);
   border-radius: 10px;
 }
 
@@ -46,7 +44,7 @@
   margin: 0;
   padding: 8px 10px;
   background: #fff;
-  border-left: 4px solid var(--brand-blue);
+  border-left: 3px solid var(--brand-blue);
   font-size: 13px;
   line-height: 1.45;
 }
@@ -60,9 +58,9 @@
   padding: 10px 16px;
   background: var(--brand-ink);
   color: #fff;
-  border: 3px solid var(--brand-ink);
+  border: 1px solid var(--line-2);
   border-radius: 12px;
-  box-shadow: 4px 4px 0 var(--brand-yellow);
+  box-shadow: var(--shadow-s);
   font-weight: 700 !important;
   transition: transform 140ms ease;
 }
@@ -147,7 +145,7 @@
   padding: 6px 14px;
   background: #fff;
   color: var(--brand-ink);
-  border: 3px solid var(--brand-ink);
+  border: 1px solid var(--line-2);
   border-radius: 999px;
   font-size: 14px;
   font-weight: 700;
@@ -160,7 +158,7 @@
   background: var(--brand-ink);
   color: #fff;
   transform: translateY(-2px);
-  box-shadow: 0 3px 0 var(--brand-yellow);
+  box-shadow: none;
 }
 
 .da-products {
@@ -179,7 +177,7 @@
   align-items: center;
   padding: 10px;
   background: #fff;
-  border: 3px solid var(--brand-ink);
+  border: 1px solid var(--line-2);
   border-radius: 14px;
 }
 
@@ -189,7 +187,7 @@
   width: 56px;
   height: 56px;
   background: var(--brand-yellow);
-  border: 3px solid var(--brand-ink);
+  border: 1px solid var(--line-2);
   border-radius: 12px;
 }
 
@@ -227,9 +225,9 @@
   height: 44px;
   background: var(--brand-yellow);
   color: var(--brand-ink);
-  border: 3px solid var(--brand-ink);
+  border: 1px solid var(--line-2);
   border-radius: 12px;
-  box-shadow: 3px 3px 0 var(--brand-ink);
+  box-shadow: var(--shadow-s);
   transition: transform 140ms ease;
 }
 
@@ -242,7 +240,7 @@
   display: inline-flex;
   align-items: center;
   background: var(--brand-ink);
-  border: 3px solid var(--brand-ink);
+  border: 1px solid var(--line-2);
   border-radius: 12px;
   animation: da-pop 240ms cubic-bezier(0.34, 1.56, 0.64, 1);
 }
@@ -271,7 +269,7 @@
   align-items: center;
   padding: 10px 12px;
   background: #fff;
-  border: 3px dashed var(--brand-ink);
+  border: 1px dashed var(--line-2);
   border-radius: 14px;
   transition: background-color 200ms ease;
 }
@@ -290,7 +288,7 @@
   height: 40px;
   background: var(--brand-yellow);
   color: var(--brand-ink);
-  border: 3px solid var(--brand-ink);
+  border: 1px solid var(--line-2);
   border-radius: 50%;
   animation: da-pop 300ms cubic-bezier(0.34, 1.56, 0.64, 1);
 }
@@ -342,7 +340,7 @@
   margin: -6px 0 0;
   padding: 12px;
   background: #fff;
-  border: 3px solid var(--brand-ink);
+  border: 1px solid var(--line-2);
   border-top: 0;
   border-radius: 0 0 14px 14px;
   list-style: none;
@@ -411,7 +409,7 @@
   padding: 14px;
   background: var(--brand-blue);
   color: #fff;
-  border: 3px solid var(--brand-ink);
+  border: 1px solid var(--line-2);
   border-radius: 14px;
 }
 
@@ -466,7 +464,7 @@
   margin: 0;
   padding: 8px 12px 8px 8px;
   background: #fff;
-  border: 3px solid var(--brand-ink);
+  border: 1px solid var(--line-2);
   border-radius: 12px;
   cursor: pointer;
   transition:
@@ -531,7 +529,7 @@
 
 .da-choice.is-checked {
   background: #fff6d6;
-  box-shadow: 4px 4px 0 var(--brand-ink);
+  box-shadow: var(--shadow-s);
   transform: translate(-2px, -2px);
 }
 
@@ -556,7 +554,7 @@
   min-height: 64px;
   padding: 10px;
   background: #e7e3da;
-  border: 3px solid var(--brand-ink);
+  border: 1px solid var(--line-2);
   border-radius: 14px;
 }
 
@@ -614,7 +612,7 @@
   height: 40px;
   background: #fff;
   color: #77776f;
-  border: 3px solid #b8b8b2;
+  border: 1px solid var(--line-2);
   border-radius: 50%;
   transition:
     transform 260ms cubic-bezier(0.34, 1.56, 0.64, 1),
@@ -669,9 +667,9 @@
   gap: 6px;
   padding: 12px;
   background: #fff;
-  border: 3px solid var(--brand-ink);
+  border: 1px solid var(--line-2);
   border-radius: 14px;
-  box-shadow: 4px 4px 0 var(--brand-ink);
+  box-shadow: var(--shadow-s);
 }
 
 .da-ticket-top {

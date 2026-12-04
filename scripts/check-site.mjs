@@ -99,14 +99,23 @@ for (const file of files) {
       "proceso",
       "preguntas",
       "contacto",
-      "ejemplo-mesa",
+      "servicios",
+      "pedidos-whatsapp",
+      "trabajos-marca",
+      "trabajos-videos",
+      "trabajos-webs",
+      "trabajos-menus",
     ])
       assert.ok(
         html.includes(`id="${anchor}"`),
         `Falta la sección enlazada #${anchor} en la portada`,
       );
-    assert.match(html, /Ejemplo interactivo/);
-    assert.match(html, /negocio ficticio/);
+    assert.match(html, /Misma tienda/, "Falta el caso de kiss by may");
+    assert.match(html, /Cliente · kiss by may/, "Falta el rótulo de cliente");
+    assert.ok(
+      !/PixelCrew|pixel-crew|Big Shoulders/i.test(html),
+      "Quedan restos del diseño anterior",
+    );
   }
   if (route === "/") {
     assert.match(html, /Ejemplo · marca ficticia/, "Faltan rótulos de ejemplo");
@@ -121,7 +130,7 @@ for (const file of files) {
     );
   }
   if (route === "/casos/kiss-by-may") {
-    assert.match(html, /Caso real/);
+    assert.match(html, /Cliente · /, "Falta el rótulo de cliente en el caso");
     assert.ok(
       (html.match(/>antes</g) || []).length === 3,
       "Faltan rótulos antes",

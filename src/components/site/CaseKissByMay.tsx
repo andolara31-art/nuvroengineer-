@@ -1,7 +1,6 @@
 import { ArrowUpRight, AtSign, MessageCircle } from "lucide-react";
 import { kissByMay as c, type CaseImage } from "../../content/cases";
 import { whatsappUrl } from "../../lib/site";
-import TornEdge from "./TornEdge";
 import "./case.css";
 
 function Picture({
@@ -60,8 +59,8 @@ export default function CaseKissByMay() {
   return (
     <main id="contenido" className="case-page">
       <section className="case-hero" aria-labelledby="case-title">
-        <div className="shell">
-          <nav aria-label="Ruta de navegación" className="case-crumbs">
+        <div className="n-wrap">
+          <nav aria-label="Ruta de navegación" className="n-crumbs">
             <a href="/">Inicio</a>
             <span aria-hidden="true">/</span>
             <a href="/#trabajos">Trabajos</a>
@@ -70,11 +69,10 @@ export default function CaseKissByMay() {
           </nav>
           <div className="case-hero-grid">
             <div>
-              <p className="brand-label">Caso real</p>
+              <p className="n-kicker">Cliente · {c.sector}</p>
               <h1 id="case-title">{c.title}</h1>
               <p className="case-service">{c.service}</p>
               <p className="case-sector">
-                {c.sector} ·{" "}
                 <a
                   href={`https://www.instagram.com/${c.instagram}/`}
                   target="_blank"
@@ -104,22 +102,21 @@ export default function CaseKissByMay() {
             </div>
           </div>
         </div>
-        <TornEdge fill="#ECECE8" seed={83} className="torn-edge-end" />
       </section>
 
-      <section className="case-block" aria-labelledby="case-challenge">
-        <div className="shell case-two">
+      <section className="n-section case-block" aria-labelledby="case-challenge">
+        <div className="n-wrap case-two">
           <div>
-            <p className="corp-kicker">El reto</p>
+            <p className="n-kicker">El reto</p>
             <h2 id="case-challenge">Buenos productos, imagen sencilla.</h2>
           </div>
           <p className="case-lead">{c.challenge}</p>
         </div>
-        <div className="shell">
+        <div className="n-wrap">
           <ol className="case-done" aria-label="Lo que hicimos">
             {c.done.map((item, index) => (
-              <li key={item.title}>
-                <span className="brand-step-number" aria-hidden="true">
+              <li key={item.title} className="n-card">
+                <span className="case-step-n" aria-hidden="true">
                   {String(index + 1).padStart(2, "0")}
                 </span>
                 <h3>{item.title}</h3>
@@ -130,10 +127,9 @@ export default function CaseKissByMay() {
         </div>
       </section>
 
-      <section className="case-block case-paper" aria-labelledby="case-logo">
-        <TornEdge fill="#F7F7F4" seed={89} />
-        <div className="shell">
-          <p className="corp-kicker">01 · Logo</p>
+      <section className="n-section case-block case-paper" aria-labelledby="case-logo">
+        <div className="n-wrap">
+          <p className="n-kicker">01 · Logo</p>
           <h2 id="case-logo">Nítido en cualquier tamaño.</h2>
           <BeforeAfter
             before={c.logo.before}
@@ -165,16 +161,15 @@ export default function CaseKissByMay() {
               <div className="case-frame case-frame-round">
                 <Picture image={c.logo.profile} sizes="160px" />
               </div>
-              <figcaption className="brand-note">foto de perfil</figcaption>
+              <figcaption className="n-note">foto de perfil</figcaption>
             </figure>
           </div>
         </div>
       </section>
 
-      <section className="case-block" aria-labelledby="case-stories">
-        <TornEdge fill="#ECECE8" seed={97} />
-        <div className="shell">
-          <p className="corp-kicker">02 · Historias</p>
+      <section className="n-section case-block" aria-labelledby="case-stories">
+        <div className="n-wrap">
+          <p className="n-kicker">02 · Historias</p>
           <h2 id="case-stories">Misma información, otra imagen.</h2>
           {c.stories.map((story) => (
             <div className="case-story" key={story.title}>
@@ -189,16 +184,20 @@ export default function CaseKissByMay() {
         </div>
       </section>
 
-      <section className="case-block case-paper" aria-labelledby="case-content">
-        <TornEdge fill="#F7F7F4" seed={101} />
-        <div className="shell">
-          <p className="corp-kicker">03 · Contenido y catálogo</p>
+      <section className="n-section case-block case-paper" aria-labelledby="case-content">
+        <div className="n-wrap">
+          <p className="n-kicker">03 · Contenido y catálogo</p>
           <h2 id="case-content">Todo con la misma cara.</h2>
           <p className="case-lead">
             Posts, historias y un catálogo con 656 perfumes, todos con el mismo
             fondo y con precios en colones, listo para mandar por WhatsApp.
           </p>
-          <div className="case-samples">
+          <div
+            className="case-samples"
+            role="group"
+            aria-label="Piezas de contenido y catálogo"
+            tabIndex={0}
+          >
             {c.samples.map((image) => (
               <div className="case-frame" key={image.base}>
                 <Picture image={image} sizes="(max-width: 700px) 80vw, 360px" />
@@ -208,18 +207,20 @@ export default function CaseKissByMay() {
         </div>
       </section>
 
-      <section className="case-cta" aria-labelledby="case-cta-title">
-        <TornEdge fill="#2046F0" seed={107} />
-        <div className="shell case-cta-inner">
+      <section className="n-section case-cta" aria-labelledby="case-cta-title">
+        <div className="n-wrap">
+          <div className="case-cta-inner">
           <div>
-            <h2 id="case-cta-title">¿Querés que tu marca se vea así?</h2>
+            <h2 id="case-cta-title">
+              ¿Querés que tu marca <span className="b">se vea así?</span>
+            </h2>
             <p>
               Contanos de tu negocio. La primera conversación no tiene costo.
             </p>
           </div>
           <div className="case-cta-actions">
             <a
-              className="brand-btn brand-btn-primary"
+              className="n-btn n-btn-light"
               href={whatsappUrl(
                 "Hola NUVRO, vi el caso de kiss by may y quiero algo así para mi marca.",
               )}
@@ -234,6 +235,7 @@ export default function CaseKissByMay() {
               <ArrowUpRight size={18} aria-hidden="true" />
             </a>
           </div>
+        </div>
         </div>
       </section>
     </main>

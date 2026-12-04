@@ -5,22 +5,34 @@ export default function SiteInfo({ page }: { page: string }) {
   const privacy = page === "/privacidad";
   const about = page === "/sobre-nuvro";
   return (
-    <main id="contenido" className="shell site-info">
-      <nav aria-label="Ruta de navegación">
-        <a href="/">Inicio</a> /{" "}
-        {privacy
-          ? "Privacidad"
-          : about
-            ? "Sobre NUVRO"
-            : "Página no encontrada"}
+    <main id="contenido" className="n-wrap site-info">
+      <nav aria-label="Ruta de navegación" className="n-crumbs">
+        <a href="/">Inicio</a>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page">
+          {privacy
+            ? "Privacidad"
+            : about
+              ? "Sobre NUVRO"
+              : "Página no encontrada"}
+        </span>
       </nav>
-      <p className="eyebrow">NUVRO ENGINEER / Costa Rica</p>
+      <p className="n-kicker">NUVRO ENGINEER · Costa Rica</p>
       <h1>
-        {privacy
-          ? "Tu información, con claridad."
-          : about
-            ? "Tecnología útil para el trabajo de cada día."
-            : "Esta página no está disponible."}
+        {privacy ? (
+          <>
+            Tu información, <span className="b">con claridad.</span>
+          </>
+        ) : about ? (
+          <>
+            Tecnología útil para el trabajo{" "}
+            <span className="b">de cada día.</span>
+          </>
+        ) : (
+          <>
+            Esta página <span className="b">no está disponible.</span>
+          </>
+        )}
       </h1>
       {privacy ? (
         <>
@@ -55,7 +67,7 @@ export default function SiteInfo({ page }: { page: string }) {
             Tu preferencia se conserva en este navegador. Podés cambiarla aquí:
           </p>
           <button
-            className="button"
+            className="n-btn"
             type="button"
             onClick={() =>
               window.dispatchEvent(new Event("nuvro:open-privacy"))
@@ -65,9 +77,9 @@ export default function SiteInfo({ page }: { page: string }) {
           </button>
           <h2>Servicios que hacen funcionar la web</h2>
           <p>
-            La web se aloja en Vercel y utiliza fuentes de Google Fonts. Al
-            cargar esos recursos, sus proveedores pueden recibir información
-            técnica de conexión. Las demostraciones funcionan con datos
+            La web se aloja en Vercel y las tipografías se cargan desde el
+            mismo sitio. Al cargar la página, el proveedor del alojamiento
+            puede recibir información técnica de conexión. Las demostraciones funcionan con datos
             ficticios dentro de la página y no envían pedidos ni avisos reales.
           </p>
           <p>
@@ -135,19 +147,19 @@ export default function SiteInfo({ page }: { page: string }) {
           </p>
           <h2>Qué podés evaluar antes de conversar</h2>
           <p>
-            Podés explorar las páginas de servicios y probar las demostraciones.
-            Los ejemplos están identificados como demos y no representan
-            proyectos de clientes. La muestra de cafetería de la portada es un
-            negocio ficticio, dibujado por NUVRO como ilustración, sin fotos de
-            personas ni de negocios reales.
+            Podés ver nuestros trabajos y probar las demostraciones. Cada pieza
+            dice qué es: kiss by may es un cliente real; las páginas web y los
+            menús son propuestas de diseño hechas por NUVRO; los videos son
+            ejemplos con marcas ficticias, con personas y voces hechas con IA;
+            y las demostraciones usan datos ficticios.
           </p>
-          <a className="button" href="/#demostraciones">
-            Probá las demostraciones <span aria-hidden="true">↗</span>
+          <a className="n-btn n-btn-ghost" href="/#trabajos">
+            Ver trabajos <span aria-hidden="true">↗</span>
           </a>
           <h2>Conversemos sobre tu negocio</h2>
           <p>Contacto comercial: WhatsApp {BUSINESS_WHATSAPP_DISPLAY}.</p>
           <a
-            className="button"
+            className="n-btn"
             href={whatsappUrl("Hola NUVRO, quiero conversar sobre mi negocio.")}
             target="_blank"
             rel="noopener noreferrer"
@@ -160,7 +172,7 @@ export default function SiteInfo({ page }: { page: string }) {
           <p>
             Revisá el enlace o elegí una solución desde la página principal.
           </p>
-          <a className="button" href="/">
+          <a className="n-btn" href="/">
             Volver al inicio →
           </a>
         </>

@@ -1,57 +1,42 @@
-.service-policies {
-  background: var(--paper, #ecece8);
-  color: var(--black, #121212);
-}
 .policies-intro {
-  padding-top: 36px;
-  padding-bottom: 50px;
-}
-.policies-breadcrumb {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 9px;
-  margin-bottom: 48px;
-  font-size: 12px;
-  color: #555;
-}
-.policies-breadcrumb a {
-  text-decoration: underline;
-  text-underline-offset: 3px;
+  padding-top: 40px;
+  padding-bottom: 56px;
 }
 .policies-intro h1 {
   max-width: 950px;
-  margin: 19px 0 26px;
-  font:
-    400 clamp(36px, 5.1vw, 68px)/1.05 "Big Shoulders Display",
-    Arial,
-    sans-serif;
-  letter-spacing: -0.055em;
+  margin: 14px 0 24px;
+  font-size: clamp(40px, 5.4vw, 72px);
+  text-wrap: balance;
 }
 .policies-lead {
   max-width: 750px;
   margin: 0;
-  color: #444;
-  font-size: 17px;
-  line-height: 1.8;
+  color: var(--muted);
+  font-size: 19px;
+  line-height: 1.6;
 }
 .policies-summary {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 22px;
-  margin-top: 38px;
-  padding-top: 24px;
-  border-top: 1px solid #bcbcb8;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 36px;
 }
 .policies-summary p {
   margin: 0;
-  color: #555;
-  font-size: 13px;
-  line-height: 1.8;
+  padding: 22px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--paper-2);
+  color: var(--muted);
+  font-size: 15px;
+  line-height: 1.5;
 }
 .policies-summary strong {
   display: block;
-  color: #121212;
-  font-size: 15px;
+  margin-bottom: 4px;
+  color: var(--blue);
+  font: 400 26px/1.15 var(--display);
+  text-transform: uppercase;
 }
 .policies-layout {
   display: grid;
@@ -59,7 +44,7 @@
   gap: 72px;
   padding-top: 35px;
   padding-bottom: 90px;
-  border-top: 1px solid #c7c7c2;
+  border-top: 1px solid var(--line);
 }
 .policies-index > nav {
   position: sticky;
@@ -67,18 +52,20 @@
 }
 .policies-index p,
 .policies-number {
-  margin: 0 0 21px;
-  color: #666;
-  font-size: 10px;
-  font-weight: 600;
-  letter-spacing: 0.1em;
-  line-height: 1.6;
+  margin: 0 0 14px;
+  color: var(--blue);
+  font-size: 12.5px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  line-height: 1.4;
+  text-transform: uppercase;
 }
 .policies-index ol {
   margin: 0;
   padding-left: 20px;
-  color: #777;
-  font-size: 12px;
+  color: var(--blue);
+  font-size: 15px;
+  font-weight: 600;
 }
 .policies-index li {
   margin-bottom: 13px;
@@ -86,7 +73,7 @@
   line-height: 1.7;
 }
 .policies-index a {
-  color: #333;
+  color: var(--ink);
 }
 .policies-index a:hover {
   text-decoration: underline;
@@ -96,9 +83,10 @@
   display: inline-block;
   padding-top: 22px;
   margin-top: 10px;
-  border-top: 1px solid #c7c7c2;
-  font-size: 12px;
-  font-weight: 600;
+  border-top: 1px solid var(--line);
+  color: var(--blue) !important;
+  font-size: 15px;
+  font-weight: 700;
 }
 .policies-body {
   min-width: 0;
@@ -107,22 +95,18 @@
 .policies-body > section {
   padding-bottom: 34px;
   margin-bottom: 35px;
-  border-bottom: 1px solid #c7c7c2;
-  scroll-margin-top: 130px;
+  border-bottom: 1px solid var(--line);
+  scroll-margin-top: 100px;
 }
 .policies-body h2 {
-  margin: 0 0 21px;
-  font:
-    400 clamp(23px, 2.1vw, 30px)/1.18 "Big Shoulders Display",
-    Arial,
-    sans-serif;
-  letter-spacing: -0.045em;
-}
-.policies-body p:not(.eyebrow):not(.policies-number) {
   margin: 0 0 18px;
-  font-size: 14px;
-  line-height: 1.9;
-  color: #444;
+  font-size: clamp(28px, 3vw, 40px);
+}
+.policies-body p:not(.n-kicker):not(.policies-number) {
+  margin: 0 0 18px;
+  font-size: 17px;
+  line-height: 1.65;
+  color: var(--muted);
 }
 .policies-body p a,
 .policies-source {
@@ -131,9 +115,10 @@
 }
 .policies-source {
   display: inline-block;
-  font-size: 12px;
-  line-height: 1.8;
-  color: #333;
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--blue);
+  font-weight: 600;
 }
 .policies-care {
   margin: 28px 0 0;
@@ -143,40 +128,47 @@
   grid-template-columns: 145px 1fr;
   gap: 20px;
   padding: 18px 0;
-  border-top: 1px solid #c7c7c2;
+  border-top: 1px solid var(--line);
 }
 .policies-care dt {
-  font-size: 11px;
+  font-size: 15px;
   font-weight: 700;
   line-height: 1.8;
   letter-spacing: 0.04em;
 }
 .policies-care dd {
   margin: 0;
-  color: #444;
-  font-size: 13px;
-  line-height: 1.8;
+  color: var(--muted);
+  font-size: 16px;
+  line-height: 1.6;
 }
 .policies-next {
-  padding: 34px;
-  border: 1px solid #121212;
-  background: #fff;
+  padding: 40px;
+  border-radius: var(--radius);
+  background: var(--ink);
+  color: #fff;
 }
-.policies-next .eyebrow {
-  margin: 0 0 18px;
-  font-size: 10px;
+.policies-next .n-kicker {
+  margin: 0 0 12px;
+  color: #8da2ff;
 }
 .policies-next h2 {
-  max-width: 480px;
+  max-width: 520px;
+  color: #fff;
 }
-.policies-next .button {
+.policies-body .policies-next p:not(.n-kicker) {
+  color: #c9c9c4;
+}
+.policies-next .n-btn {
   margin-top: 6px;
 }
 .policies-back {
   display: block;
   width: fit-content;
-  margin-top: 23px;
-  font-size: 12px;
+  margin-top: 20px;
+  color: #fff;
+  font-size: 15px;
+  font-weight: 700;
   text-decoration: underline;
   text-underline-offset: 4px;
   line-height: 1.8;
@@ -210,23 +202,19 @@
     padding-top: 28px;
     padding-bottom: 33px;
   }
-  .policies-breadcrumb {
-    margin-bottom: 34px;
-  }
   .policies-intro h1 {
-    font-size: 38px;
+    font-size: clamp(36px, 10vw, 48px);
   }
   .policies-lead {
-    font-size: 15px;
+    font-size: 17px;
   }
   .policies-summary {
     grid-template-columns: 1fr;
     gap: 15px;
     margin-top: 27px;
   }
-  .policies-summary strong {
-    display: inline;
-    font-size: 13px;
+  .policies-summary p {
+    padding: 18px;
   }
   .policies-layout {
     padding-top: 27px;
@@ -240,9 +228,6 @@
     margin-bottom: 27px;
     scroll-margin-top: 100px;
   }
-  .policies-body h2 {
-    font-size: 23px;
-  }
   .policies-care > div {
     grid-template-columns: 1fr;
     gap: 8px;
@@ -250,7 +235,7 @@
   .policies-next {
     padding: 25px 21px;
   }
-  .policies-next .button {
+  .policies-next .n-btn {
     width: 100%;
     min-height: 50px;
   }

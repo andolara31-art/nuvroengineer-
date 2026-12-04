@@ -3,7 +3,7 @@ import { MessageCircle } from "lucide-react";
 import { whatsappUrl } from "../../lib/site";
 
 /*
-  Botón fijo de WhatsApp, solo en pantallas chicas (ver brand.css).
+  Botón fijo de WhatsApp, solo en pantallas chicas (ver styles/base.css).
   Se muestra al pasar la portada y se esconde cuando:
   - ya hay otro botón o enlace de WhatsApp a la vista,
   - se ven Contacto o el pie,
@@ -14,6 +14,8 @@ const DEFAULT_MESSAGE = "Hola NUVRO, quiero conversar sobre mi negocio.";
 
 const sectionMessages: Record<string, string> = {
   trabajos: "Hola NUVRO, vi sus trabajos y quiero algo así para mi negocio.",
+  "pedidos-whatsapp":
+    "Hola, vendo ropa por WhatsApp y quiero ordenar mis pedidos",
   "que-necesito":
     "Hola NUVRO, quiero que me orienten sobre qué necesita mi negocio.",
   proceso: "Hola NUVRO, quiero saber cómo empezar un proyecto con ustedes.",
@@ -47,21 +49,25 @@ const BLOCKERS = [
   "label",
   "[role='tab']",
   ".work-card",
-  ".ai-use",
-  ".commercial-package",
-  ".brand-how-step",
-  ".comic-panel",
+  ".n-work",
+  ".n-case",
+  ".n-mosaic",
+  ".n-steps li",
+  ".n-svc li",
+  ".need-option",
   ".need-card",
-  ".brand-example",
+  ".commercial-package",
+  ".orders-wa-points li",
   ".nuvro-demo-card",
-  ".corp-solution-row",
   ".learn-card",
   ".video-io-box",
   ".video-type",
-  ".meet-bubble",
-  ".corp-faq-list details",
-  ".service-deliverables li",
-  ".service-steps li",
+  ".n-faq details",
+  ".svc-list li",
+  ".svc-steps li",
+  ".svc-example",
+  ".case-done li",
+  ".case-frame",
 ].join(",");
 
 const SIZE = 56;
@@ -123,7 +129,7 @@ export default function WhatsAppFab({ page = "/" }: { page?: string }) {
     let frame = 0;
 
     const hero = document.querySelector<HTMLElement>(
-      ".craft-hero, main > section",
+      ".n-hero, main > section",
     );
     const ends = [
       ...document.querySelectorAll<HTMLElement>("#contacto, .corp-footer"),

@@ -1,189 +1,114 @@
-import { useState } from "react";
-import {
-  ArrowUpRight,
-  ArrowRight,
-  Bot,
-  Check,
-  MessageCircle,
-  QrCode,
-} from "lucide-react";
+import { ArrowDown, MessageCircle, Play } from "lucide-react";
 import { whatsappUrl } from "../../lib/site";
-import TornEdge from "./TornEdge";
-import { CafeScene } from "./Illustrations";
-import "./corporate-hero.css";
+import { findVideo } from "../../content/works";
+import { LoopVideo, openWorkVideo } from "./WorkMedia";
+import "./home-hero.css";
 
-const menu = [
-  { name: "Café chorreado", description: "Una pausa, sin prisa." },
-  { name: "Desayuno de la casa", description: "Para empezar bien el día." },
-  { name: "Pan y algo dulce", description: "El acompañamiento del café." },
-];
-
-function WebsiteSample() {
-  const [view, setView] = useState<"inicio" | "carta">("inicio");
-  const [selection, setSelection] = useState("");
-  return (
-    <div className="craft-sample-wrap" id="ejemplo-mesa">
-      <div className="craft-sample-label">
-        <span className="brand-label">Ejemplo · negocio ficticio</span>
-        <span className="brand-note brand-note-paper" aria-hidden="true">
-          ¡Probala! Tocá «La carta»
-        </span>
-      </div>
-      <div className="craft-browser">
-        <div className="craft-browser-bar" aria-hidden="true">
-          <div>
-            <i />
-            <i />
-            <i />
-          </div>
-          <span>Una idea, bien presentada.</span>
-          <ArrowUpRight size={13} />
-        </div>
-        <div className="craft-sample-site">
-          <div className="craft-sample-nav">
-            <span className="craft-sample-brand">
-              MESA<span>CAFÉ DE BARRIO</span>
-            </span>
-            <button
-              type="button"
-              onClick={() => {
-                setView(view === "inicio" ? "carta" : "inicio");
-                setSelection("");
-              }}
-            >
-              {view === "inicio" ? "La carta" : "El café"}
-              <ArrowUpRight size={12} aria-hidden="true" />
-            </button>
-          </div>
-          <div className="craft-sample-main">
-            <div className="craft-sample-photo">
-              <div className="pop-stickers" aria-hidden="true">
-                <span className="pop-sticker pop-sticker-ai">
-                  <Bot size={15} strokeWidth={2.2} />
-                  Con IA
-                </span>
-                <span className="pop-sticker pop-sticker-wa">
-                  <MessageCircle size={15} strokeWidth={2.2} />
-                  WhatsApp
-                </span>
-                <span className="pop-sticker pop-sticker-qr">
-                  <QrCode size={15} strokeWidth={2.2} />
-                  Menú QR
-                </span>
-              </div>
-              <CafeScene />
-            </div>
-            <div className="craft-sample-content">
-              {view === "inicio" ? (
-                <>
-                  <span className="craft-sample-overline">
-                    CAFÉ. COCINA. BUENA PAUSA.
-                  </span>
-                  <h2>
-                    Un buen café.
-                    <br />
-                    Un lugar
-                    <br />
-                    <em>para volver.</em>
-                  </h2>
-                  <p>Tu próxima pausa empieza con algo simple.</p>
-                  <button
-                    className="craft-sample-cta"
-                    type="button"
-                    onClick={() => setView("carta")}
-                  >
-                    Conocé la carta <ArrowRight size={14} aria-hidden="true" />
-                  </button>
-                </>
-              ) : (
-                <>
-                  <span className="craft-sample-overline">
-                    LA CARTA / EJEMPLO
-                  </span>
-                  <h2>
-                    ¿Qué se
-                    <br />
-                    <em>te antoja?</em>
-                  </h2>
-                  <div className="craft-sample-menu">
-                    {menu.map((item) => (
-                      <button
-                        key={item.name}
-                        type="button"
-                        aria-pressed={selection === item.name}
-                        onClick={() => setSelection(item.name)}
-                      >
-                        <span>
-                          <strong>{item.name}</strong>
-                          <small>{item.description}</small>
-                        </span>
-                        {selection === item.name ? (
-                          <Check size={15} aria-hidden="true" />
-                        ) : (
-                          <ArrowUpRight size={14} aria-hidden="true" />
-                        )}
-                      </button>
-                    ))}
-                  </div>
-                </>
-              )}
-            </div>
-          </div>
-          <div className="craft-sample-status" role="status">
-            {selection
-              ? `${selection} seleccionado. Esta demo no envía pedidos.`
-              : "Una oferta clara. El siguiente paso, a mano."}
-          </div>
-        </div>
-      </div>
-      <div className="craft-sample-caption">
-        <span>Ejemplo interactivo · negocio ficticio</span>
-        <span>Ilustración: NUVRO</span>
-      </div>
-    </div>
-  );
-}
+/*
+  Portada: el titular vende el resultado y, a la derecha, tres celulares con
+  trabajo real de NUVRO (un video con IA, una web y un catálogo).
+*/
+const video = findVideo("nela-belleza");
 
 export default function CorporateHero() {
-  const contact = whatsappUrl(
-    "Hola NUVRO, quiero conversar sobre la web o las herramientas para mi negocio.",
-  );
   return (
-    <section className="craft-hero" aria-labelledby="hero-title">
-      <div className="craft-container craft-hero-grid">
-        <div className="craft-hero-copy">
-          <p className="brand-label">Negocios en Costa Rica</p>
-          <h1 id="hero-title">Tu negocio, bien presentado en internet.</h1>
-          <p className="craft-hero-description">
-            Hacemos páginas web, menús QR y videos con IA para negocios de Costa
-            Rica. Te explicamos todo en palabras simples.
+    <section className="n-hero" aria-labelledby="hero-title">
+      <div className="n-wrap n-hero-grid">
+        <div className="n-hero-copy">
+          <p className="n-kicker">Estudio digital · Palmares, Costa Rica</p>
+          <h1 id="hero-title">
+            Que te encuentren, entiendan qué vendés y{" "}
+            <span className="b">sepan cómo comprarte.</span>
+          </h1>
+          <p className="n-lead">
+            Hacemos webs, contenido para redes y catálogos, y ordenamos pedidos
+            y consultas para negocios de Costa Rica.
           </p>
-          <div className="craft-hero-actions">
+          <div className="n-hero-actions">
             <a
-              className="brand-btn brand-btn-primary"
-              href={contact}
+              className="n-btn"
+              href={whatsappUrl("Hola NUVRO, te cuento cómo vendo hoy: ")}
               target="_blank"
               rel="noopener noreferrer"
+              data-analytics-location="portada"
             >
-              <MessageCircle size={20} strokeWidth={2.2} aria-hidden="true" />
-              Hablemos por WhatsApp
+              <MessageCircle size={19} aria-hidden="true" />
+              Contame cómo vendés hoy
             </a>
-            <a className="brand-btn brand-btn-ghost" href="/#que-necesito">
-              ¿Qué necesito?
-              <ArrowUpRight size={18} aria-hidden="true" />
+            <a className="n-btn n-btn-ghost" href="#trabajos">
+              Ver trabajos
+              <ArrowDown size={18} aria-hidden="true" />
             </a>
           </div>
-          <ul className="brand-hero-trust" aria-label="Cómo trabajamos">
+          <ul className="n-trust" aria-label="Cómo trabajamos">
             <li>Primera conversación sin costo</li>
-            <li>Propuesta por escrito antes de empezar</li>
-            <li>30 días de soporte al entregar</li>
+            <li>Alcance por escrito</li>
+            <li>30 días de soporte</li>
           </ul>
         </div>
-        <div className="hero-mesa">
-          <WebsiteSample />
+
+        <div className="n-hero-phones">
+          <p className="n-note n-hero-note" aria-hidden="true">
+            todo hecho por NUVRO
+            <svg width="44" height="38" viewBox="0 0 46 40" fill="none">
+              <path
+                d="M4 6c14 2 28 10 34 26M30 28l8 6 3-10"
+                stroke="currentColor"
+                strokeWidth="2.4"
+                strokeLinecap="round"
+              />
+            </svg>
+          </p>
+          <button
+            type="button"
+            className="n-phone n-phone-1"
+            onClick={(event) => openWorkVideo(video, event.currentTarget)}
+            aria-label={`Ver video con sonido: ${video.title}`}
+          >
+            <LoopVideo item={video} priority={10} className="n-phone-media" />
+            <span className="n-play" aria-hidden="true">
+              <Play size={20} fill="currentColor" />
+            </span>
+          </button>
+          <a
+            className="n-phone n-phone-2"
+            href="/diseno-web-costa-rica"
+            aria-label="Páginas web: propuesta de diseño para Amana"
+          >
+            <img
+              src="/trabajos/webs/amana-restaurant_arriba-480.webp"
+              width={480}
+              height={1039}
+              alt=""
+              loading="lazy"
+              decoding="async"
+            />
+          </a>
+          <a
+            className="n-phone n-phone-3"
+            href="/casos/kiss-by-may"
+            aria-label="Catálogo de kiss by may: ver el caso"
+          >
+            <img
+              src="/trabajos/kiss-by-may/historia-catalogo-600.webp"
+              width={600}
+              height={1066}
+              alt=""
+              loading="lazy"
+              decoding="async"
+            />
+          </a>
+          <span className="n-phone-tag n-phone-tag-1" aria-hidden="true">
+            Video con IA
+          </span>
+          <span className="n-phone-tag n-phone-tag-2" aria-hidden="true">
+            Web
+          </span>
+          <span className="n-phone-tag n-phone-tag-3" aria-hidden="true">
+            Catálogo
+          </span>
         </div>
       </div>
-      <TornEdge fill="#121212" seed={3} className="torn-edge-end" />
     </section>
   );
 }

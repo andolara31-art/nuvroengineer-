@@ -28,15 +28,16 @@ export default function BusinessGuide() {
 
   return (
     <main id="contenido" className="nuvro-guide">
-      <article className="shell nuvro-guide-layout">
+      <article className="n-wrap nuvro-guide-layout">
         <header className="nuvro-guide-header">
-          <a className="underlink" href="/#aprende">
-            ← Volver a Aprendé IA
-          </a>
-          <p className="eyebrow">
-            <span aria-hidden="true" />
-            Guía práctica · Editorial de NUVRO
-          </p>
+          <nav aria-label="Ruta de navegación" className="n-crumbs">
+            <a href="/">Inicio</a>
+            <span aria-hidden="true">/</span>
+            <a href="/ia-para-negocios">IA para negocios</a>
+            <span aria-hidden="true">/</span>
+            <span aria-current="page">Guía</span>
+          </nav>
+          <p className="n-kicker">Guía práctica · Editorial de NUVRO</p>
           <h1>Cómo empezar con IA y automatización en tu negocio</h1>
           <p className="nuvro-guide-lead">
             Elegí una tarea que repetís, prepará un ejemplo y revisá el
@@ -136,7 +137,7 @@ export default function BusinessGuide() {
               limitación. La respuesta debe ayudarte a preparar un borrador que
               puedas revisar.
             </p>
-            <div className="nuvro-guide-prompt">
+            <div className="n-card nuvro-guide-prompt">
               <p>EJEMPLO CON DATOS FICTICIOS</p>
               <pre>{guidePrompt}</pre>
               <button type="button" onClick={copyExample}>
@@ -373,7 +374,7 @@ export default function BusinessGuide() {
             className="nuvro-guide-contact"
             aria-labelledby="guide-contact-title"
           >
-            <p className="eyebrow">Llevémoslo a tu negocio</p>
+            <p className="n-kicker">Llevémoslo a tu negocio</p>
             <h2 id="guide-contact-title">
               Empecemos por esa tarea que repetís todos los días.
             </h2>
@@ -382,7 +383,7 @@ export default function BusinessGuide() {
               ordenar. Con eso podemos conversar sobre el alcance de una primera
               implementación.
             </p>
-            <a className="button" href="/#contacto">
+            <a className="n-btn" href="/#contacto">
               Quiero revisar una idea con NUVRO{" "}
               <span aria-hidden="true">↗</span>
             </a>

@@ -57,11 +57,18 @@ const receive = [
 
 export default function VideoTypes() {
   return (
-    <section className="video-types" aria-labelledby="video-types-title">
-      <div className="shell">
-        <div className="service-section-heading video-types-heading">
-          <p className="eyebrow">02 / Tres tipos de video</p>
-          <h2 id="video-types-title">Elegí el que mejor cuenta lo tuyo.</h2>
+    <section
+      className="n-section video-types"
+      aria-labelledby="video-types-title"
+    >
+      <div className="n-wrap">
+        <div className="n-section-head">
+          <div>
+            <p className="n-kicker">Tres tipos de video</p>
+            <h2 id="video-types-title">
+              Elegí el que mejor <span className="b">cuenta lo tuyo.</span>
+            </h2>
+          </div>
           <p>
             Tocá cualquiera para verlo con sonido. Las marcas son ficticias y
             las personas y las voces de las creadoras están hechas con IA.
@@ -85,12 +92,12 @@ export default function VideoTypes() {
           ))}
         </ol>
         <div className="video-io">
-          <div className="video-io-box">
+          <div className="n-card video-io-box">
             <h3>Qué tenés que mandar</h3>
             <ul>
               {send.map(({ icon: Icon, text }) => (
                 <li key={text}>
-                  <span className="brand-icon" aria-hidden="true">
+                  <span className="n-icon" aria-hidden="true">
                     <Icon size={20} strokeWidth={2.2} />
                   </span>
                   {text}
@@ -98,12 +105,12 @@ export default function VideoTypes() {
               ))}
             </ul>
           </div>
-          <div className="video-io-box video-io-receive">
+          <div className="n-card video-io-box video-io-receive">
             <h3>Qué recibís</h3>
             <ul>
               {receive.map(({ icon: Icon, text }) => (
                 <li key={text}>
-                  <span className="brand-icon" aria-hidden="true">
+                  <span className="n-icon" aria-hidden="true">
                     <Icon size={20} strokeWidth={2.2} />
                   </span>
                   {text}

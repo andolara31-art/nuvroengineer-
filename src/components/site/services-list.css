@@ -1,0 +1,91 @@
+.n-svc {
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--line);
+}
+
+.n-svc li {
+  border-bottom: 1px solid var(--line);
+}
+
+.n-svc a {
+  display: grid;
+  grid-template-columns: 80px minmax(0, 1.1fr) minmax(0, 1.4fr) 40px;
+  gap: 24px;
+  align-items: center;
+  padding: 26px 0;
+  transition: padding 200ms ease;
+}
+
+.n-svc a:hover {
+  padding-left: 12px;
+}
+
+.n-svc-n {
+  color: var(--blue);
+  font: 400 22px var(--display);
+}
+
+.n-svc-name {
+  font: 400 clamp(26px, 2.6vw, 36px) / 1.1 var(--display);
+  text-transform: uppercase;
+}
+
+.n-svc-body {
+  color: var(--muted);
+}
+
+.n-svc-arrow {
+  justify-self: end;
+  color: var(--blue);
+}
+
+.n-svc-more {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 24px;
+}
+
+.n-svc-more span {
+  margin-right: 4px;
+  color: var(--muted);
+  font-weight: 600;
+}
+
+.n-svc-more a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 42px;
+  padding: 0 16px;
+  border: 1.5px solid var(--line-2);
+  border-radius: 999px;
+  font-weight: 600;
+  font-size: 15px;
+}
+
+.n-svc-more a:hover {
+  border-color: var(--ink);
+  background: var(--ink);
+  color: var(--paper);
+}
+
+@media (max-width: 900px) {
+  .n-svc a {
+    grid-template-columns: 40px minmax(0, 1fr) 24px;
+    gap: 6px 12px;
+    padding: 22px 0;
+  }
+
+  .n-svc-body {
+    grid-column: 2;
+    grid-row: 2;
+    font-size: 15px;
+  }
+
+  .n-svc-arrow {
+    grid-column: 3;
+    grid-row: 1 / 3;
+  }
+}

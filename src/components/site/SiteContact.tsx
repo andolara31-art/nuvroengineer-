@@ -1,5 +1,4 @@
 import { useEffect, useRef, useState, type FormEvent } from "react";
-import TornEdge from "./TornEdge";
 import {
   ArrowUpRight,
   Bot,
@@ -22,8 +21,7 @@ import {
 } from "../../lib/site";
 import { trackEvent } from "../../lib/analytics";
 import { commercialPackages } from "../../content/packages";
-import "./contact-links.css";
-import "./contact-form.css";
+import "./site-contact.css";
 
 const SERVICE_ICONS: Record<string, LucideIcon> = {
   "diseno-web": LayoutTemplate,
@@ -138,36 +136,34 @@ export default function SiteContact() {
 
   return (
     <section
-      className="contact corp-contact"
+      className="n-section n-contact"
       id="contacto"
       aria-labelledby="contact-title"
     >
-      <TornEdge fill="#ECECE8" seed={43} />
-      <div className="shell">
-        <div className="contact-inner corp-contact-grid">
-          <div className="corp-contact-intro">
-            <p className="eyebrow">
-              <span aria-hidden="true" />
-              El siguiente paso
-            </p>
-            <h2 id="contact-title">Contanos qué necesita tu negocio.</h2>
-            <p className="contact-description">
+      <div className="n-wrap">
+        <div className="n-contact-grid">
+          <div className="n-contact-intro">
+            <p className="n-kicker">El siguiente paso</p>
+            <h2 id="contact-title">
+              Contanos qué necesita <span className="b">tu negocio.</span>
+            </h2>
+            <p className="n-lead n-contact-lead">
               Qué ofrecés, cómo trabajás y qué te gustaría mejorar. Empezamos
               por entender eso.
             </p>
-            <div className="corp-contact-process">
+            <div className="n-contact-process">
               <p>Antes de empezar</p>
               <p>
                 Acordamos qué vamos a resolver, qué incluye el trabajo y cuánto
                 cuesta.
               </p>
-              <a className="underlink" href="/politicas-de-servicio">
+              <a className="n-link" href="/politicas-de-servicio">
                 Conocé las políticas de servicio
               </a>
             </div>
-            <div className="corp-contact-direct-block">
+            <div className="n-contact-direct">
               <a
-                className="button white contact-direct"
+                className="n-btn"
                 href={whatsappUrl(
                   "Hola NUVRO, quiero orientación para mejorar la presencia digital de mi negocio.",
                 )}
@@ -178,29 +174,29 @@ export default function SiteContact() {
                 Escribir por WhatsApp <ArrowUpRight aria-hidden="true" />
               </a>
               <a
-                className="underlink contact-number"
+                className="n-contact-number"
                 href={whatsappUrl()}
                 target="_blank"
                 rel="noopener noreferrer"
               >
                 {BUSINESS_WHATSAPP_DISPLAY}
               </a>
-              <ul className="corp-contact-hours">
+              <ul className="n-contact-hours">
                 <li>Por WhatsApp te respondemos todo el día.</li>
                 <li>Visitas y reuniones en persona: de jueves a sábado.</li>
               </ul>
-              <p className="corp-contact-location">
+              <p className="n-contact-location">
                 Desde Palmares, para todo Costa Rica
               </p>
             </div>
           </div>
           <form
-            className="contactform corp-contact-form"
+            className="n-form"
             method="post"
             onSubmit={prepareMessage}
             onChange={() => setMessageUrl("")}
           >
-            <div className="corp-contact-form-heading">
+            <div className="n-form-head">
               <h3>Prepará tu consulta.</h3>
               <p>Podés usar este formulario o escribirnos directamente.</p>
             </div>
@@ -255,7 +251,7 @@ export default function SiteContact() {
                 <span className="nf-step-number">2</span>
                 Sobre vos <span className="nf-optional">(opcional)</span>
               </p>
-              <div className="corp-contact-field-pair">
+              <div className="n-form-pair">
                 <div>
                   <label htmlFor="nuvro-business">Tu negocio (opcional)</label>
                   <input
@@ -331,7 +327,7 @@ export default function SiteContact() {
               </a>
               .
             </p>
-            <button className="button" type="submit">
+            <button className="n-btn n-form-submit" type="submit">
               Preparar mi consulta <ArrowUpRight aria-hidden="true" />
             </button>
             {messageUrl && (
@@ -341,7 +337,7 @@ export default function SiteContact() {
                   enviarlo.
                 </p>
                 <a
-                  className="button white"
+                  className="n-btn n-btn-light"
                   ref={readyLink}
                   data-analytics-location="contact-prepared"
                   href={messageUrl}

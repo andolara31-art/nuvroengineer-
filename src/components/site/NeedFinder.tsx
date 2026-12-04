@@ -1,6 +1,7 @@
-import { useEffect, useRef, useState, type ReactElement } from "react";
+import { useEffect, useRef, useState } from "react";
 import {
   ArrowUpRight,
+  Briefcase,
   Lightbulb,
   Megaphone,
   MessageCircle,
@@ -8,12 +9,11 @@ import {
   Search,
   ShoppingCart,
   Star,
+  Store,
+  UtensilsCrossed,
   type LucideIcon,
 } from "lucide-react";
 import { whatsappUrl } from "../../lib/site";
-import Nuvi from "./Nuvi";
-import { RestaurantArt, ServicesArt, ShopArt } from "./Illustrations";
-import TornEdge from "./TornEdge";
 import "./need-finder.css";
 
 type BusinessId = "comida" | "tienda" | "servicios" | "otro";
@@ -31,34 +31,35 @@ const businesses: {
   label: string;
   hint: string;
   phrase: string;
-  Art?: () => ReactElement;
+  icon: LucideIcon;
 }[] = [
   {
     id: "comida",
     label: "Comida",
     hint: "Soda, restaurante o cafetería",
     phrase: "un negocio de comida",
-    Art: RestaurantArt,
+    icon: UtensilsCrossed,
   },
   {
     id: "tienda",
     label: "Tienda o comercio",
     hint: "Vendo productos",
     phrase: "una tienda",
-    Art: ShopArt,
+    icon: Store,
   },
   {
     id: "servicios",
     label: "Servicios",
     hint: "Ofrezco un servicio o soy profesional",
     phrase: "un negocio de servicios",
-    Art: ServicesArt,
+    icon: Briefcase,
   },
   {
     id: "otro",
     label: "Otro",
     hint: "Estoy empezando o es otro tipo de negocio",
     phrase: "un emprendimiento",
+    icon: Lightbulb,
   },
 ];
 
@@ -149,16 +150,17 @@ export default function NeedFinder() {
 
   return (
     <section
-      className="corp-section need-finder"
+      className="n-section need-finder"
       id="que-necesito"
       aria-labelledby="need-title"
     >
-      <TornEdge fill="#F7F7F4" seed={59} />
-      <div className="corp-container need-layout">
+      <div className="n-wrap need-layout">
         <div className="need-main">
-          <p className="corp-kicker">¿Qué necesito?</p>
-          <h2 id="need-title">Encontrá tu primer paso en 2 preguntas.</h2>
-          <p className="need-lead">
+          <p className="n-kicker">¿Qué necesito?</p>
+          <h2 id="need-title">
+            Encontrá tu primer paso <span className="b">en 2 preguntas.</span>
+          </h2>
+          <p className="n-lead need-lead">
             Elegí la opción que más se parece a tu caso. Te sugerimos por dónde
             empezar y, si querés, nos escribís con el mensaje ya listo.
           </p>
@@ -177,21 +179,15 @@ export default function NeedFinder() {
                   ¿Qué tipo de negocio tenés?
                 </legend>
                 <div className="need-options need-options-business">
-                  {businesses.map(({ id, label, hint, Art }) => (
+                  {businesses.map(({ id, label, hint, icon: Icon }) => (
                     <button
                       type="button"
                       key={id}
                       className="need-option"
                       onClick={() => setBusiness(id)}
                     >
-                      <span className="need-option-art" aria-hidden="true">
-                        {Art ? (
-                          <Art />
-                        ) : (
-                          <span className="need-option-other">
-                            <Lightbulb size={30} strokeWidth={2.2} />
-                          </span>
-                        )}
+                      <span className="n-icon" aria-hidden="true">
+                        <Icon size={20} strokeWidth={2} />
                       </span>
                       <strong>{label}</strong>
                       <small>{hint}</small>
@@ -217,7 +213,7 @@ export default function NeedFinder() {
                       className="need-option need-option-goal"
                       onClick={() => setGoal(id)}
                     >
-                      <span className="brand-icon" aria-hidden="true">
+                      <span className="n-icon" aria-hidden="true">
                         <Icon size={20} strokeWidth={2.2} />
                       </span>
                       <strong>{label}</strong>
@@ -237,14 +233,14 @@ export default function NeedFinder() {
             <div role="status" aria-live="polite">
               {result && (
                 <div className="need-result">
-                  <span className="brand-label">Te sugerimos empezar con</span>
+                  <span className="n-kicker">Te sugerimos empezar con</span>
                   <h3 ref={headingRef} tabIndex={-1} className="need-focus">
                     {result.name}
                   </h3>
                   <p>{result.why}</p>
                   <div className="need-result-actions">
                     <a
-                      className="brand-btn brand-btn-primary"
+                      className="n-btn"
                       href={whatsappUrl(message)}
                       target="_blank"
                       rel="noopener noreferrer"
@@ -257,7 +253,7 @@ export default function NeedFinder() {
                       Escribir por WhatsApp
                     </a>
                     {result.href !== "/#contacto" && (
-                      <a className="corp-text-link" href={result.href}>
+                      <a className="n-link" href={result.href}>
                         Ver cómo funciona
                         <ArrowUpRight size={16} aria-hidden="true" />
                       </a>
@@ -282,20 +278,6 @@ export default function NeedFinder() {
           </div>
         </div>
 
-        <figure className="need-guide" aria-hidden="true">
-          <div className="need-guide-bubble">
-            {result ? (
-              <>
-                ¡Buena elección! <strong>Escribinos y lo vemos.</strong>
-              </>
-            ) : (
-              <>
-                ¿No sabés por dónde empezar? <strong>Te ayudo.</strong>
-              </>
-            )}
-          </div>
-          <Nuvi pose={result ? "thumbs" : step === 2 ? "present" : "think"} />
-        </figure>
       </div>
     </section>
   );

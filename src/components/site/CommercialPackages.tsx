@@ -1,21 +1,21 @@
 import { ArrowUpRight } from "lucide-react";
 import { commercialPackages } from "../../content/packages";
-import TornEdge from "./TornEdge";
 import "./commercial-packages.css";
 
 export default function CommercialPackages() {
   return (
     <section
       id="paquetes"
-      className="corp-section commercial-packages"
+      className="n-section commercial-packages"
       aria-labelledby="packages-title"
     >
-      <TornEdge fill="#F7F7F4" seed={19} />
-      <div className="corp-container">
-        <div className="corp-section-heading">
+      <div className="n-wrap">
+        <div className="n-section-head">
           <div>
-            <p className="corp-kicker">Un punto de partida</p>
-            <h2 id="packages-title">Un paquete. Una necesidad clara.</h2>
+            <p className="n-kicker">Paquetes</p>
+            <h2 id="packages-title">
+              Un paquete. <span className="b">Una necesidad clara.</span>
+            </h2>
           </div>
           <p>
             Elegí el punto de partida que se parece a lo que necesitás.
@@ -26,10 +26,9 @@ export default function CommercialPackages() {
         <div className="commercial-package-grid">
           {commercialPackages.map((item, index) => (
             <article className="commercial-package" key={item.id}>
-              <div className="commercial-package-top">
-                <span>0{index + 1}</span>
-                <span>NUVRO / PAQUETES</span>
-              </div>
+              <span className="commercial-package-n" aria-hidden="true">
+                0{index + 1}
+              </span>
               <p className="commercial-package-audience">{item.audience}</p>
               <h3>{item.name}</h3>
               <p className="commercial-package-description">
@@ -45,7 +44,7 @@ export default function CommercialPackages() {
               </ul>
               <p className="commercial-package-scope">{item.scope}</p>
               <a
-                className="corp-text-link"
+                className="n-link"
                 href={`/?servicio=paquetes&paquete=${item.id}#contacto`}
                 aria-label={`Consultar el paquete ${item.name}`}
               >
@@ -61,13 +60,13 @@ export default function CommercialPackages() {
             promocionar tu negocio? También podemos trabajar una de esas
             soluciones por separado.
           </p>
-          <a className="corp-text-link" href="#que-necesito">
+          <a className="n-link" href="#que-necesito">
             Encontrá tu primer paso{" "}
             <ArrowUpRight size={19} aria-hidden="true" />
           </a>
         </div>
         <a
-          className="corp-text-link commercial-policies"
+          className="n-link commercial-policies"
           href="/politicas-de-servicio"
         >
           Leé cómo trabajamos: alcance, pagos y soporte{" "}

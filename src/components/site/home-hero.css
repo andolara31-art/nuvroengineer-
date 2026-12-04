@@ -1,0 +1,286 @@
+.n-hero-grid {
+  display: grid;
+  grid-template-columns: 1.08fr 0.92fr;
+  gap: 40px;
+  align-items: center;
+  padding-block: 64px 96px;
+}
+
+.n-hero h1 {
+  margin: 18px 0 24px;
+  font-size: clamp(44px, 5.1vw, 76px);
+  line-height: 1.2;
+}
+
+.n-hero .n-lead {
+  max-width: 540px;
+}
+
+.n-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 32px 0 28px;
+}
+
+.n-hero-phones {
+  position: relative;
+  height: 610px;
+}
+
+.n-phone {
+  position: absolute;
+  display: block;
+  width: 232px;
+  aspect-ratio: 9 / 19.3;
+  padding: 7px;
+  border: 0;
+  border-radius: 36px;
+  background: var(--ink);
+  box-shadow: var(--shadow);
+  transition: transform 220ms ease;
+}
+
+.n-phone-media {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  border-radius: 30px;
+  background: #222;
+}
+
+.n-phone-media > img,
+.n-phone-media > video {
+  object-position: top;
+}
+
+.n-phone > img {
+  width: 100%;
+  height: 100%;
+  border-radius: 30px;
+  background: #222;
+  object-fit: cover;
+  object-position: top;
+}
+
+.n-phone-1 {
+  top: 80px;
+  left: 0;
+  transform: rotate(-6deg);
+}
+
+.n-phone-2 {
+  top: 0;
+  left: 30%;
+  z-index: 2;
+}
+
+.n-phone-3 {
+  top: 96px;
+  right: 0;
+  transform: rotate(6deg);
+}
+
+.n-phone-1:hover {
+  transform: rotate(-6deg) translateY(-6px);
+}
+
+.n-phone-2:hover {
+  transform: translateY(-6px);
+}
+
+.n-phone-3:hover {
+  transform: rotate(6deg) translateY(-6px);
+}
+
+.n-play {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  display: grid;
+  place-items: center;
+  width: 54px;
+  height: 54px;
+  margin: -27px 0 0 -27px;
+  padding-left: 3px;
+  border-radius: 50%;
+  background: var(--white);
+  color: var(--ink);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.3);
+}
+
+.n-phone-tag {
+  position: absolute;
+  z-index: 3;
+  padding: 6px 10px;
+  border-radius: 8px;
+  background: var(--paper-2);
+  box-shadow: var(--shadow-s);
+  font: 700 12px/1.2 Inter, "Inter Fallback", Arial, sans-serif;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.n-phone-tag-1 {
+  bottom: 30px;
+  left: 4%;
+}
+
+.n-phone-tag-2 {
+  bottom: -8px;
+  left: 39%;
+}
+
+.n-phone-tag-3 {
+  right: 4%;
+  bottom: 40px;
+}
+
+.n-hero-note {
+  position: absolute;
+  top: -40px;
+  right: -8px;
+  transform: rotate(-4deg);
+}
+
+/* Movimiento suave de los celulares (solo si la persona no pidió menos movimiento) */
+@media (prefers-reduced-motion: no-preference) {
+  .n-hero-phones .n-phone-2 {
+    animation: n-float 6s ease-in-out infinite;
+  }
+
+  .n-hero-phones .n-phone-3 {
+    animation: n-float-r 7s ease-in-out 0.6s infinite;
+  }
+
+  .n-hero-phones .n-phone-1 {
+    animation: n-float-l 6.5s ease-in-out 0.3s infinite;
+  }
+}
+
+@keyframes n-float {
+  50% {
+    translate: 0 -10px;
+  }
+}
+
+@keyframes n-float-l {
+  50% {
+    translate: 0 -8px;
+  }
+}
+
+@keyframes n-float-r {
+  50% {
+    translate: 0 -12px;
+  }
+}
+
+@media (max-width: 900px) {
+  /* En el celular los trabajos aparecen justo debajo del titular */
+  .n-hero-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+    padding-block: 28px 64px;
+  }
+
+  .n-hero-copy {
+    display: contents;
+  }
+
+  .n-hero .n-kicker {
+    order: 1;
+  }
+
+  .n-hero h1 {
+    order: 2;
+    margin: 12px 0 0;
+    font-size: clamp(36px, 10.4vw, 52px);
+  }
+
+  .n-hero-phones {
+    order: 3;
+    width: 100%;
+    max-width: 420px;
+    height: 372px;
+    margin: 52px auto 8px;
+  }
+
+  .n-hero .n-lead {
+    order: 4;
+    margin-top: 24px;
+  }
+
+  .n-hero-actions {
+    order: 5;
+    margin: 24px 0 22px;
+  }
+
+  .n-hero .n-trust {
+    order: 6;
+  }
+
+  .n-phone {
+    width: 146px;
+    padding: 5px;
+    border-radius: 24px;
+  }
+
+  .n-phone > img,
+  .n-phone-media {
+    border-radius: 20px;
+  }
+
+  .n-phone-1 {
+    top: 46px;
+    left: 2px;
+  }
+
+  .n-phone-2 {
+    top: 0;
+    left: 50%;
+    margin-left: -73px;
+  }
+
+  .n-phone-3 {
+    top: 56px;
+    right: 6px;
+  }
+
+  .n-phone-2:hover {
+    transform: none;
+  }
+
+  .n-play {
+    width: 42px;
+    height: 42px;
+    margin: -21px 0 0 -21px;
+  }
+
+  .n-phone-tag {
+    padding: 5px 8px;
+    font-size: 11px;
+  }
+
+  .n-phone-tag-1 {
+    bottom: 34px;
+    left: 0;
+  }
+
+  .n-phone-tag-2 {
+    left: 50%;
+    transform: translateX(-50%);
+    bottom: 26px;
+  }
+
+  .n-phone-tag-3 {
+    right: 2px;
+    bottom: 22px;
+  }
+
+  .n-hero-note {
+    top: -40px;
+    right: 4px;
+    font-size: 21px;
+  }
+}

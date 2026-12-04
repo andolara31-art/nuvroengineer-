@@ -1,0 +1,22 @@
+.n-faq-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  gap: 56px;
+  align-items: start;
+}
+
+.n-faq-intro {
+  margin: 20px 0 18px;
+  max-width: 380px;
+}
+
+@media (max-width: 900px) {
+  .n-faq-grid {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+
+  .n-faq summary {
+    font-size: 17px;
+  }
+}

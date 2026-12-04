@@ -1,0 +1,73 @@
+.orders-wa {
+  scroll-margin-top: 76px;
+}
+
+.orders-wa-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 56px;
+  align-items: start;
+}
+
+.orders-wa-lead {
+  max-width: 500px;
+  margin: 22px 0 18px;
+}
+
+.orders-wa-points {
+  display: grid;
+  gap: 12px;
+  margin: 0 0 22px;
+  padding: 0;
+  list-style: none;
+}
+
+.orders-wa-points li {
+  display: grid;
+  grid-template-columns: 42px minmax(0, 1fr);
+  gap: 16px;
+  align-items: start;
+  padding: 18px;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: var(--paper-2);
+}
+
+.orders-wa-points strong {
+  display: block;
+  margin-bottom: 2px;
+  font-size: 17px;
+}
+
+.orders-wa-points li > span:last-child > span {
+  color: var(--muted);
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+.orders-wa-cta {
+  width: 100%;
+}
+
+.orders-wa-preview {
+  margin-top: 12px;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.orders-wa-preview q {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+@media (max-width: 900px) {
+  .orders-wa-layout {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+
+  .orders-wa .n-note {
+    font-size: 22px;
+  }
+}
