@@ -73,10 +73,10 @@ export default function CorporateHero() {
           <a
             className="n-phone n-phone-2"
             href="/diseno-web-costa-rica"
-            aria-label="Páginas web: propuesta de diseño para Amana"
+            aria-label="Páginas web: propuesta de diseño para El Grill"
           >
             <img
-              src="/trabajos/webs/amana-restaurant_arriba-480.webp"
+              src="/trabajos/webs/el-grill_arriba-480.webp"
               width={480}
               height={1039}
               alt=""
