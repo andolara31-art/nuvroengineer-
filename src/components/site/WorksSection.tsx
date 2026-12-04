@@ -1,5 +1,5 @@
 import { useEffect, useState, type ReactNode } from "react";
-import { ArrowUpRight, MessageCircle, RefreshCw } from "lucide-react";
+import { ArrowUpRight, RefreshCw } from "lucide-react";
 import {
   workMenus,
   workSites,
@@ -7,7 +7,6 @@ import {
   type WorkSite,
 } from "../../content/works";
 import { kissByMay } from "../../content/cases";
-import { whatsappUrl } from "../../lib/site";
 import { VideoCard } from "./WorkMedia";
 import DeferredImg from "./DeferredImg";
 import { FlowApp, MenuApp, WebsiteApp } from "./DemoApps";
@@ -18,13 +17,14 @@ import "./works.css";
   (marca, catálogo y contenido), después videos, webs, menús y demos.
   Cada bloque dice qué es: cliente, propuesta de diseño o ejemplo ficticio.
 */
-const jumps = [
-  ["#trabajos-marca", "Marca y catálogos"],
-  ["#trabajos-videos", "Videos y redes"],
-  ["#trabajos-webs", "Páginas web"],
-  ["#trabajos-menus", "Menús QR"],
-  ["#demostraciones", "Probalo vos"],
+const filters = [
+  ["todo", "Todo"],
+  ["marca", "Marca y catálogos"],
+  ["videos", "Contenido para redes"],
+  ["webs", "Páginas web"],
+  ["menus", "Menús QR"],
 ] as const;
+type Filter = (typeof filters)[number][0];
 
 const demos = [
   {
@@ -153,6 +153,7 @@ export function Row({ label, children }: { label: string; children: ReactNode })
 
 function Block({
   id,
+  hidden = false,
   title,
   accent,
   lead,
@@ -160,6 +161,7 @@ function Block({
   children,
 }: {
   id: string;
+  hidden?: boolean;
   title: string;
   accent: string;
   lead: string;
@@ -167,7 +169,7 @@ function Block({
   children: ReactNode;
 }) {
   return (
-    <div className="n-block" id={id}>
+    <div className="n-block" id={id} hidden={hidden}>
       <div className="n-block-head">
         <h3 className="n-h3">
           {title} <span className="b">{accent}</span>
@@ -183,10 +185,18 @@ function Block({
 export default function WorksSection() {
   const [playOpen, setPlayOpen] = useState(false);
 
-  // Los enlaces a /#demostraciones abren las demos directamente.
+  const [filter, setFilter] = useState<Filter>("todo");
+  const show = (value: Filter) => filter === "todo" || filter === value;
+
+  // Los enlaces a /#demostraciones abren las demos directamente; los enlaces
+  // a un bloque de trabajos (#trabajos-webs, …) muestran todo para que exista.
   useEffect(() => {
     const open = () => {
-      if (window.location.hash === "#demostraciones") setPlayOpen(true);
+      if (window.location.hash.startsWith("#trabajos-")) setFilter("todo");
+      if (window.location.hash === "#demostraciones") {
+        setFilter("todo");
+        setPlayOpen(true);
+      }
     };
     open();
     window.addEventListener("hashchange", open);
@@ -209,15 +219,24 @@ export default function WorksSection() {
           </div>
         </div>
 
-        <nav className="n-chips" aria-label="Tipos de trabajo">
-          {jumps.map(([href, label]) => (
-            <a key={href} href={href}>
+        <div className="n-chips" role="group" aria-label="Filtrar trabajos">
+          {filters.map(([value, label]) => (
+            <button
+              key={value}
+              type="button"
+              aria-pressed={filter === value}
+              onClick={() => setFilter(value)}
+            >
               {label}
-            </a>
+            </button>
           ))}
-        </nav>
+        </div>
 
-        <article className="n-case" id="trabajos-marca">
+        <article
+          className="n-case"
+          id="trabajos-marca"
+          hidden={!show("marca")}
+        >
           <div className="n-case-copy">
             <p className="n-tag">
               Cliente · kiss by may · perfumes y belleza
@@ -288,6 +307,7 @@ export default function WorksSection() {
 
         <Block
           id="trabajos-videos"
+          hidden={!show("videos")}
           title="Videos y contenido"
           accent="para redes."
           lead="Reels con creadoras hechas con IA, comerciales desde una foto, recorridos de propiedades y anuncios de catálogo de 10 segundos. Tocá uno para verlo con sonido."
@@ -302,6 +322,7 @@ export default function WorksSection() {
 
         <Block
           id="trabajos-webs"
+          hidden={!show("webs")}
           title="Páginas"
           accent="web."
           lead="Pensadas primero para el celular, donde tus clientes te buscan. Tocá una captura para ver otra sección o abrila en vivo."
@@ -316,6 +337,7 @@ export default function WorksSection() {
 
         <Block
           id="trabajos-menus"
+          hidden={!show("menus")}
           title="Menús"
           accent="QR."
           lead="Cartas para ver desde el celular al escanear un código en la mesa."
@@ -328,7 +350,11 @@ export default function WorksSection() {
           </Row>
         </Block>
 
-        <div className="n-block n-demos" id="demostraciones">
+        <div
+          className="n-block n-demos"
+          id="demostraciones"
+          hidden={filter !== "todo"}
+        >
           <div className="n-block-head">
             <h3 className="n-h3">
               Probalo <span className="b">vos.</span>
@@ -351,21 +377,6 @@ export default function WorksSection() {
           )}
         </div>
 
-        <div className="n-works-cta">
-          <p className="n-h3">¿Querés algo así para tu negocio?</p>
-          <a
-            className="n-btn"
-            href={whatsappUrl(
-              "Hola NUVRO, vi sus trabajos y quiero algo así para mi negocio.",
-            )}
-            target="_blank"
-            rel="noopener noreferrer"
-            data-analytics-location="trabajos"
-          >
-            <MessageCircle size={19} aria-hidden="true" />
-            Escribinos por WhatsApp
-          </a>
-        </div>
       </div>
     </section>
   );

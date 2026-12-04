@@ -41,7 +41,20 @@
   transition: transform 220ms ease;
 }
 
-.n-phone img {
+.n-phone-media {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  border-radius: 30px;
+  background: #222;
+}
+
+.n-phone-media > img,
+.n-phone-media > video {
+  object-position: top;
+}
+
+.n-phone > img {
   width: 100%;
   height: 100%;
   border-radius: 30px;
@@ -130,62 +143,144 @@
   transform: rotate(-4deg);
 }
 
+/* Movimiento suave de los celulares (solo si la persona no pidió menos movimiento) */
+@media (prefers-reduced-motion: no-preference) {
+  .n-hero-phones .n-phone-2 {
+    animation: n-float 6s ease-in-out infinite;
+  }
+
+  .n-hero-phones .n-phone-3 {
+    animation: n-float-r 7s ease-in-out 0.6s infinite;
+  }
+
+  .n-hero-phones .n-phone-1 {
+    animation: n-float-l 6.5s ease-in-out 0.3s infinite;
+  }
+}
+
+@keyframes n-float {
+  50% {
+    translate: 0 -10px;
+  }
+}
+
+@keyframes n-float-l {
+  50% {
+    translate: 0 -8px;
+  }
+}
+
+@keyframes n-float-r {
+  50% {
+    translate: 0 -12px;
+  }
+}
+
 @media (max-width: 900px) {
+  /* En el celular los trabajos aparecen justo debajo del titular */
   .n-hero-grid {
-    grid-template-columns: 1fr;
-    gap: 64px;
-    padding-block: 36px 72px;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+    padding-block: 28px 64px;
+  }
+
+  .n-hero-copy {
+    display: contents;
+  }
+
+  .n-hero .n-kicker {
+    order: 1;
   }
 
   .n-hero h1 {
-    font-size: clamp(38px, 11vw, 52px);
+    order: 2;
+    margin: 12px 0 0;
+    font-size: clamp(36px, 10.4vw, 52px);
   }
 
   .n-hero-phones {
-    height: 420px;
-    max-width: 420px;
+    order: 3;
     width: 100%;
-    margin-inline: auto;
+    max-width: 420px;
+    height: 372px;
+    margin: 52px auto 8px;
+  }
+
+  .n-hero .n-lead {
+    order: 4;
+    margin-top: 24px;
+  }
+
+  .n-hero-actions {
+    order: 5;
+    margin: 24px 0 22px;
+  }
+
+  .n-hero .n-trust {
+    order: 6;
   }
 
   .n-phone {
-    width: 160px;
+    width: 146px;
     padding: 5px;
-    border-radius: 26px;
+    border-radius: 24px;
   }
 
-  .n-phone img {
-    border-radius: 22px;
+  .n-phone > img,
+  .n-phone-media {
+    border-radius: 20px;
   }
 
   .n-phone-1 {
-    top: 56px;
+    top: 46px;
     left: 2px;
   }
 
   .n-phone-2 {
+    top: 0;
     left: 50%;
-    margin-left: -80px;
+    margin-left: -73px;
   }
 
   .n-phone-3 {
-    top: 66px;
+    top: 56px;
     right: 6px;
   }
 
   .n-phone-2:hover {
-    transform: translateY(-6px);
+    transform: none;
+  }
+
+  .n-play {
+    width: 42px;
+    height: 42px;
+    margin: -21px 0 0 -21px;
+  }
+
+  .n-phone-tag {
+    padding: 5px 8px;
+    font-size: 11px;
+  }
+
+  .n-phone-tag-1 {
+    bottom: 34px;
+    left: 0;
   }
 
   .n-phone-tag-2 {
     left: 50%;
     transform: translateX(-50%);
-    bottom: -14px;
+    bottom: 26px;
+  }
+
+  .n-phone-tag-3 {
+    right: 2px;
+    bottom: 22px;
   }
 
   .n-hero-note {
-    top: -44px;
-    right: 0;
-    font-size: 22px;
+    top: -40px;
+    right: 4px;
+    font-size: 21px;
   }
 }

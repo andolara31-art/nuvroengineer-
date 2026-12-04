@@ -1,7 +1,7 @@
 import { ArrowDown, MessageCircle, Play } from "lucide-react";
 import { whatsappUrl } from "../../lib/site";
 import { findVideo } from "../../content/works";
-import { openWorkVideo } from "./WorkMedia";
+import { LoopVideo, openWorkVideo } from "./WorkMedia";
 import "./home-hero.css";
 
 /*
@@ -65,16 +65,7 @@ export default function CorporateHero() {
             onClick={(event) => openWorkVideo(video, event.currentTarget)}
             aria-label={`Ver video con sonido: ${video.title}`}
           >
-            <img
-              src={video.posterSmall}
-              srcSet={`${video.posterSmall} 300w, ${video.poster} 540w`}
-              sizes="(max-width: 900px) 160px, 232px"
-              width={540}
-              height={960}
-              alt=""
-              loading="lazy"
-              decoding="async"
-            />
+            <LoopVideo item={video} priority={10} className="n-phone-media" />
             <span className="n-play" aria-hidden="true">
               <Play size={20} fill="currentColor" />
             </span>

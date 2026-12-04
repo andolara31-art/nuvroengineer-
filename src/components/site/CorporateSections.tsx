@@ -63,16 +63,16 @@ export default function CorporateSections() {
         <WorksSection />
       </Suspense>
       <ServicesList />
+      <HowWeWork />
       <Suspense fallback={null}>
-        <OrdersWhatsApp />
+        <CommercialPackages />
       </Suspense>
       <Suspense fallback={null}>
         <NeedFinder />
       </Suspense>
       <Suspense fallback={null}>
-        <CommercialPackages />
+        <OrdersWhatsApp />
       </Suspense>
-      <HowWeWork />
 
       <section
         className="n-section n-faq-section"

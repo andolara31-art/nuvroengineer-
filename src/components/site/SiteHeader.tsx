@@ -268,6 +268,7 @@ export default function SiteHeader() {
           </a>
 
           <nav className="n-nav" aria-label="Navegación principal">
+            <a href="/#trabajos">Trabajos</a>
             <details className="n-menu n-services">
               <summary>
                 Servicios <ChevronDown size={15} aria-hidden="true" />
@@ -286,11 +287,8 @@ export default function SiteHeader() {
                 ))}
               </div>
             </details>
-            {links.map((link) => (
-              <a key={link.href} href={link.href}>
-                {link.label}
-              </a>
-            ))}
+            <a href="/#proceso">Cómo trabajamos</a>
+            <a href="/#preguntas">Preguntas</a>
           </nav>
 
           <div className="n-header-actions">
