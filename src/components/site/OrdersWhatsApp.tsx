@@ -1,6 +1,5 @@
 import { MessageCircle, Ruler, Truck, BookOpen } from "lucide-react";
 import { whatsappUrl } from "../../lib/site";
-import TornEdge from "./TornEdge";
 import "./orders-whatsapp.css";
 
 /*
@@ -30,27 +29,28 @@ const points = [
 export default function OrdersWhatsApp() {
   return (
     <section
-      className="corp-section orders-wa"
+      className="n-section orders-wa"
       id="pedidos-whatsapp"
       aria-labelledby="orders-wa-title"
     >
-      <TornEdge fill="#F7F7F4" seed={113} />
-      <div className="corp-container orders-wa-layout">
+      <div className="n-wrap orders-wa-layout">
         <div>
-          <p className="corp-kicker">Para boutiques y tiendas de ropa</p>
-          <h2 id="orders-wa-title">Pedidos por WhatsApp, más ordenados.</h2>
-          <p className="orders-wa-lead">
+          <p className="n-kicker">Para boutiques y tiendas de ropa</p>
+          <h2 id="orders-wa-title">
+            Pedidos por WhatsApp, <span className="b">más ordenados.</span>
+          </h2>
+          <p className="n-lead orders-wa-lead">
             Si vendés por WhatsApp, te ayudamos a que cada pedido llegue con lo
             necesario y vos respondás menos lo mismo, sin quitarte el catálogo
             que ya usás.
           </p>
-          <p className="brand-note">Lo vemos con tu forma de vender</p>
+          <p className="n-note">Lo vemos con tu forma de vender</p>
         </div>
         <div>
           <ul className="orders-wa-points">
             {points.map(({ icon: Icon, title, body }) => (
               <li key={title}>
-                <span className="brand-icon" aria-hidden="true">
+                <span className="n-icon" aria-hidden="true">
                   <Icon size={20} strokeWidth={2.2} />
                 </span>
                 <span>
@@ -61,7 +61,7 @@ export default function OrdersWhatsApp() {
             ))}
           </ul>
           <a
-            className="brand-btn brand-btn-primary orders-wa-cta"
+            className="n-btn orders-wa-cta"
             href={whatsappUrl(MESSAGE)}
             target="_blank"
             rel="noopener noreferrer"

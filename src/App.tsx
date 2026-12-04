@@ -1,3 +1,4 @@
+import "./styles/base.css";
 import { Suspense } from "react";
 import SiteHeader from "./components/site/SiteHeader";
 import CorporateHero from "./components/site/CorporateHero";
@@ -13,9 +14,6 @@ import WhatsAppFab from "./components/site/WhatsAppFab";
 import CaseKissByMay from "./components/site/CaseKissByMay";
 import { VideoLightboxHost } from "./components/site/WorkMedia";
 import { servicePages } from "./content/services";
-import "./home.css";
-import "./corporate.css";
-import "./brand.css";
 
 export default function App({ path = "/" }: { path?: string }) {
   const page = servicePages.find((service) => service.path === path);

@@ -1,6 +1,5 @@
 .nuvro-guide {
-  background: var(--paper);
-  padding: 70px 0 110px;
+  padding: 40px 0 104px;
 }
 .nuvro-guide-layout {
   display: grid;
@@ -13,28 +12,21 @@
   max-width: 890px;
   margin: 0 0 60px;
 }
-.nuvro-guide-header > .underlink {
-  display: inline-block;
-  margin-bottom: 48px;
-  font-size: 11px;
-}
 .nuvro-guide-header h1 {
-  font-size: clamp(35px, 5.6vw, 68px);
-  line-height: 1.05;
-  letter-spacing: -0.065em;
-  font-weight: 500;
-  margin: 26px 0;
+  font-size: clamp(40px, 5.4vw, 72px);
+  margin: 14px 0 24px;
+  text-wrap: balance;
 }
 .nuvro-guide-lead {
-  font-size: clamp(16px, 1.8vw, 20px);
-  line-height: 1.7;
-  color: #484844;
+  font-size: clamp(17px, 1.8vw, 20px);
+  line-height: 1.6;
+  color: var(--muted);
   max-width: 740px;
 }
 .nuvro-guide-meta {
-  font-size: 11px;
-  line-height: 1.9;
-  color: #62625e;
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--muted);
   max-width: 670px;
   margin: 24px 0 0;
 }
@@ -46,20 +38,21 @@
   padding-top: 22px;
 }
 .nuvro-guide-index > p {
-  font-size: 9px;
-  font-weight: 600;
-  letter-spacing: 0.07em;
-  margin: 0 0 18px;
-  color: #62625e;
+  font-size: 12.5px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  margin: 0 0 16px;
+  color: var(--blue);
 }
 .nuvro-guide-index ol {
-  padding-left: 18px;
+  padding-left: 20px;
   margin: 0;
-  font-size: 11px;
-  line-height: 1.7;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.5;
 }
 .nuvro-guide-index li {
-  padding: 0 0 15px 4px;
+  padding: 0 0 12px 4px;
 }
 .nuvro-guide-index li::marker {
   color: var(--blue);
@@ -80,24 +73,21 @@
   scroll-margin-top: 110px;
 }
 .nuvro-guide-number {
-  font-size: 9px !important;
-  letter-spacing: 0.06em;
-  font-weight: 600;
-  margin: 0 0 23px !important;
-  color: #62625e;
+  font-size: 12.5px !important;
+  letter-spacing: 0.08em;
+  font-weight: 700;
+  margin: 0 0 14px !important;
+  color: var(--blue) !important;
 }
 .nuvro-guide-body h2 {
-  font-size: clamp(25px, 2.7vw, 35px);
-  letter-spacing: -0.045em;
-  line-height: 1.2;
-  font-weight: 500;
-  margin: 0 0 24px;
+  font-size: clamp(28px, 3vw, 40px);
+  margin: 0 0 20px;
 }
 .nuvro-guide-body p,
 .nuvro-guide-body li {
-  font-size: 14px;
-  line-height: 1.95;
-  color: #484844;
+  font-size: 17px;
+  line-height: 1.65;
+  color: var(--muted);
 }
 .nuvro-guide-body p {
   margin: 0 0 20px;
@@ -111,21 +101,22 @@
   margin-bottom: 12px;
 }
 .nuvro-guide-body strong {
-  color: var(--black);
-  font-weight: 600;
+  color: var(--ink);
+  font-weight: 700;
 }
-.nuvro-guide-body a:not(.button) {
+.nuvro-guide-body a:not(.n-btn) {
   text-decoration: underline;
   text-underline-offset: 4px;
 }
 .nuvro-guide-callout {
-  border-left: 2px solid var(--blue);
-  padding: 23px 25px;
-  background: #eaeae4;
+  border-left: 4px solid var(--blue);
+  border-radius: var(--radius-s);
+  padding: 22px 24px;
+  background: var(--paper-2);
   margin: 26px 0;
 }
 .nuvro-guide-callout > strong {
-  font-size: 13px;
+  font-size: 16px;
 }
 .nuvro-guide-callout dl {
   margin: 18px 0 0;
@@ -134,40 +125,40 @@
   display: grid;
   grid-template-columns: 100px 1fr;
   gap: 14px;
-  border-top: 1px solid #d1d1c8;
+  border-top: 1px solid var(--line);
   padding-top: 12px;
   margin-top: 12px;
-  font-size: 12px;
-  line-height: 1.9;
+  font-size: 15px;
+  line-height: 1.55;
 }
 .nuvro-guide-callout dt {
   font-weight: 600;
 }
 .nuvro-guide-callout dd {
   margin: 0;
-  color: #484844;
+  color: var(--muted);
 }
 .nuvro-guide-callout > p {
-  font-size: 13px;
+  font-size: 15px;
   margin: 12px 0 0;
 }
 .nuvro-guide-prompt {
-  padding: 25px;
-  border: 1px solid #cfcfc6;
-  background: #fff;
+  padding: 24px;
   margin: 26px 0;
 }
 .nuvro-guide-prompt > p:first-child {
-  font-size: 9px;
-  letter-spacing: 0.06em;
-  color: #62625e;
+  font-size: 12.5px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--blue);
 }
 .nuvro-guide-prompt pre {
   white-space: pre-wrap;
   overflow-wrap: anywhere;
   margin: 0;
   font:
-    12px/1.9 Inter,
+    15px/1.65 Inter,
+    "Inter Fallback",
     Arial,
     sans-serif;
 }
@@ -179,17 +170,20 @@
   min-height: 44px;
   padding: 10px 14px;
   background: transparent;
-  border: 1px solid #333;
+  border: 1px solid var(--ink);
+  border-radius: var(--radius-s);
   margin-top: 20px;
-  font: inherit;
-  font-size: 11px;
+  font: 700 14px Inter, "Inter Fallback", Arial, sans-serif;
+  color: var(--ink);
   cursor: pointer;
 }
 .nuvro-guide-prompt button:hover {
-  background: #f4f4ef;
+  background: var(--ink);
+  color: var(--paper);
 }
 .nuvro-guide-prompt .nuvro-guide-copy-status {
-  font-size: 11px;
+  font-size: 14px;
+  color: var(--blue);
   margin: 12px 0 0;
 }
 .nuvro-guide-copy-status:empty {
@@ -214,17 +208,17 @@
   content: counter(guide-flow, decimal-leading-zero);
   grid-row: 1 / span 2;
   color: var(--blue);
-  font-size: 11px;
+  font: 400 22px/1 var(--display);
   padding-top: 2px;
 }
 .nuvro-guide-flow strong {
   display: block;
-  font-size: 14px;
+  font-size: 17px;
 }
 .nuvro-guide-flow span {
   grid-column: 2;
   display: block;
-  font-size: 13px;
+  font-size: 16px;
 }
 .nuvro-guide-table-wrap {
   overflow-x: auto;
@@ -233,18 +227,18 @@
 .nuvro-guide-body table {
   width: 100%;
   border-collapse: collapse;
-  font-size: 12px;
-  line-height: 1.85;
+  font-size: 15px;
+  line-height: 1.55;
 }
 .nuvro-guide-body caption {
   text-align: left;
   margin-bottom: 12px;
-  font-size: 11px;
-  color: #62625e;
+  font-size: 14px;
+  color: var(--muted);
 }
 .nuvro-guide-body th,
 .nuvro-guide-body td {
-  border: 1px solid #d1d1c8;
+  border: 1px solid var(--line-2);
   padding: 14px;
   text-align: left;
   vertical-align: top;
@@ -253,7 +247,7 @@
   font-weight: 600;
 }
 .nuvro-guide-body thead {
-  background: #eaeae4;
+  background: var(--well);
 }
 .nuvro-guide-body tbody th {
   width: 29%;
@@ -275,17 +269,21 @@
   flex-shrink: 0;
 }
 .nuvro-guide-contact {
-  padding: 35px;
-  background: #eaeae4;
-  border: 1px solid #cfcfc6;
+  padding: 36px;
+  border-radius: var(--radius);
+  background: var(--ink);
+  color: #fff;
 }
-.nuvro-guide-contact .eyebrow {
-  font-size: 9px;
+.nuvro-guide-body .nuvro-guide-contact h2 {
+  color: #fff;
 }
-.nuvro-guide-contact h2 {
-  font-size: clamp(26px, 2.7vw, 34px);
+.nuvro-guide-body .nuvro-guide-contact p:not(.n-kicker) {
+  color: #c9c9c4;
 }
-.nuvro-guide-contact .button {
+.nuvro-guide-contact .n-kicker {
+  color: #8da2ff;
+}
+.nuvro-guide-contact .n-btn {
   max-width: 100%;
 }
 .nuvro-guide a:focus-visible,
@@ -313,20 +311,17 @@
 }
 @media (max-width: 700px) {
   .nuvro-guide {
-    padding: 38px 0 70px;
-  }
-  .nuvro-guide-header > .underlink {
-    margin-bottom: 35px;
+    padding: 24px 0 72px;
   }
   .nuvro-guide-header h1 {
-    font-size: clamp(34px, 9.8vw, 48px);
+    font-size: clamp(36px, 10vw, 48px);
   }
   .nuvro-guide-index ol {
     grid-template-columns: 1fr;
   }
   .nuvro-guide-body p,
   .nuvro-guide-body li {
-    font-size: 13px;
+    font-size: 16px;
   }
   .nuvro-guide-prompt,
   .nuvro-guide-callout {
@@ -342,6 +337,6 @@
   .nuvro-guide-body th,
   .nuvro-guide-body td {
     padding: 11px 9px;
-    font-size: 11px;
+    font-size: 14px;
   }
 }

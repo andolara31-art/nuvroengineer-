@@ -1,0 +1,648 @@
+/*
+  NUVRO ENGINEER · sistema visual (propuesta A, «papel»)
+  Identidad: papel #ECECE8 con grano suave, azul eléctrico #2046F0,
+  tinta #121212, papel rasgado #F7F7F4.
+  Letras: Anton (titulares en mayúsculas), Inter (textos e interfaz),
+  Caveat (notas a mano en azul, pocas y con intención).
+  Reglas: el trabajo real es el protagonista; nada de stickers, sombras duras
+  ni fondos de puntos. El papel rasgado se usa solo en la franja azul final.
+*/
+/* Fuentes de respaldo con las medidas de Anton e Inter: mientras cargan,
+   los títulos ocupan el mismo espacio y la página no salta (CLS). */
+@font-face {
+  font-family: "Anton Fallback";
+  src: local("Arial"), local("Liberation Sans"), local("Helvetica"),
+    local("Roboto");
+  size-adjust: 70%;
+  ascent-override: 168%;
+  descent-override: 47%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: "Inter Fallback";
+  src: local("Arial"), local("Liberation Sans"), local("Helvetica"),
+    local("Roboto");
+  size-adjust: 106.5%;
+  ascent-override: 91%;
+  descent-override: 23%;
+  line-gap-override: 0%;
+}
+
+:root {
+  --paper: #ecece8;
+  --paper-2: #f7f7f4;
+  --well: #e3e2dc;
+  --ink: #121212;
+  --muted: #55554f;
+  --line: #d3d2cb;
+  --line-2: #b9b8b0;
+  --blue: #2046f0;
+  --blue-dark: #1636c7;
+  --white: #ffffff;
+  --radius: 20px;
+  --radius-s: 12px;
+  --shadow: 0 30px 60px -22px rgba(18, 18, 18, 0.4);
+  --shadow-s: 0 12px 28px -14px rgba(18, 18, 18, 0.35);
+  --display: Anton, "Anton Fallback", Impact, "Arial Narrow", sans-serif;
+  --hand: Caveat, "Comic Sans MS", cursive;
+  --wrap: 1240px;
+  --gutter: 24px;
+  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .07 0 0 0 0 .07 0 0 0 0 .07 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+
+  /* Nombres anteriores que todavía usan las demostraciones */
+  --brand-paper: var(--paper);
+  --brand-paper-torn: var(--paper-2);
+  --brand-blue: var(--blue);
+  --brand-ink: var(--ink);
+  --brand-muted: var(--muted);
+  --brand-yellow: #dfe5ff;
+  --brand-coral: #ff5a4e;
+  --brand-mint: #d7eedf;
+  --brand-display: var(--display);
+  --brand-hand: var(--hand);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 88px;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--grain), var(--paper);
+  color: var(--ink);
+  font: 400 17px/1.6 Inter, "Inter Fallback", Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  overflow-x: clip;
+}
+
+h1,
+h2,
+h3,
+h4,
+p,
+ul,
+ol,
+figure,
+blockquote {
+  margin: 0;
+}
+
+img,
+video,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+::selection {
+  background: var(--blue);
+  color: var(--white);
+}
+
+:focus-visible {
+  outline: 3px solid var(--blue);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ---------- Contenedores y secciones ---------- */
+.shell,
+.corp-container,
+.n-wrap {
+  width: 100%;
+  max-width: var(--wrap);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+.n-section {
+  position: relative;
+  padding-block: 104px;
+  border-top: 1px solid var(--line);
+}
+
+.n-section-head {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 32px;
+  margin-bottom: 44px;
+}
+
+.n-section-head > p {
+  max-width: 440px;
+  color: var(--muted);
+}
+
+/* ---------- Tipografía ---------- */
+.n-display,
+h1,
+h2 {
+  font-family: var(--display);
+  font-weight: 400;
+  text-transform: uppercase;
+  letter-spacing: 0.005em;
+  line-height: 1.16;
+  text-wrap: balance;
+}
+
+h1 {
+  font-size: clamp(42px, 5.4vw, 80px);
+}
+
+h2 {
+  font-size: clamp(36px, 4.2vw, 62px);
+}
+
+h3 {
+  font-size: 20px;
+  line-height: 1.3;
+}
+
+.n-display .b,
+h1 .b,
+h2 .b,
+h3 .b {
+  color: var(--blue);
+}
+
+.n-h3 {
+  font-family: var(--display);
+  font-weight: 400;
+  text-transform: uppercase;
+  font-size: clamp(28px, 2.8vw, 40px);
+  line-height: 1.12;
+  letter-spacing: 0.005em;
+}
+
+.n-kicker,
+.eyebrow,
+.corp-kicker,
+.brand-label {
+  display: block;
+  margin: 0 0 14px;
+  color: var(--blue);
+  font: 700 12.5px/1.3 Inter, "Inter Fallback", Arial, sans-serif;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.eyebrow > span:empty {
+  display: none;
+}
+
+.n-tag {
+  color: var(--muted);
+  font: 600 12px/1.3 Inter, "Inter Fallback", Arial, sans-serif;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.n-lead {
+  color: var(--muted);
+  font-size: 19px;
+  line-height: 1.6;
+}
+
+.n-note,
+.brand-note {
+  display: inline-flex;
+  align-items: flex-start;
+  gap: 6px;
+  color: var(--blue);
+  font: 700 26px/1.1 var(--hand);
+}
+
+.n-muted {
+  color: var(--muted);
+}
+
+.n-sr,
+.corp-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* ---------- Botones y enlaces ---------- */
+.n-btn,
+.brand-btn,
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 54px;
+  padding: 0 24px;
+  border: 2px solid transparent;
+  border-radius: var(--radius-s);
+  background: var(--blue);
+  color: var(--white);
+  font: 700 16px/1.2 Inter, "Inter Fallback", Arial, sans-serif;
+  text-align: center;
+  transition:
+    background-color 160ms ease,
+    color 160ms ease,
+    border-color 160ms ease,
+    transform 160ms ease;
+}
+
+.n-btn:hover,
+.brand-btn:hover,
+.button:hover {
+  background: var(--blue-dark);
+}
+
+.n-btn:active,
+.brand-btn:active,
+.button:active {
+  transform: translateY(1px);
+}
+
+.n-btn svg,
+.brand-btn svg,
+.button svg {
+  flex: none;
+  width: 19px;
+  height: 19px;
+}
+
+.n-btn-ghost,
+.brand-btn-ghost {
+  background: transparent;
+  color: var(--ink);
+  border-color: var(--ink);
+}
+
+.n-btn-ghost:hover,
+.brand-btn-ghost:hover {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.n-btn-light,
+.button.white {
+  background: var(--white);
+  color: var(--ink);
+}
+
+.n-btn-light:hover,
+.button.white:hover {
+  background: var(--paper-2);
+  color: var(--ink);
+}
+
+.n-btn-s {
+  min-height: 44px;
+  padding: 0 18px;
+  font-size: 14px;
+}
+
+.n-link,
+.underlink,
+.corp-text-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--ink);
+  font-weight: 700;
+  text-decoration: underline;
+  text-decoration-color: var(--blue);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 5px;
+}
+
+.n-link:hover,
+.underlink:hover,
+.corp-text-link:hover {
+  color: var(--blue);
+}
+
+.n-link svg,
+.corp-text-link svg {
+  width: 17px;
+  height: 17px;
+}
+
+/* ---------- Piezas comunes ---------- */
+.n-card {
+  background: var(--paper-2);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+
+.n-icon,
+.brand-icon {
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  background: var(--white);
+  color: var(--blue);
+  border: 1px solid var(--line);
+}
+
+.n-trust {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 22px;
+  padding: 0;
+  list-style: none;
+  color: var(--muted);
+  font: 600 14px/1.4 Inter, "Inter Fallback", Arial, sans-serif;
+}
+
+.n-trust li::before {
+  content: "";
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  margin-right: 8px;
+  background: var(--blue);
+  vertical-align: 1px;
+}
+
+.n-crumbs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 36px;
+  color: var(--muted);
+  font: 600 14px Inter, "Inter Fallback", Arial, sans-serif;
+}
+
+.n-crumbs a:hover {
+  color: var(--blue);
+}
+
+/* Preguntas desplegables */
+.n-faq {
+  border-top: 1px solid var(--line);
+}
+
+.n-faq details {
+  border-bottom: 1px solid var(--line);
+}
+
+.n-faq summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  min-height: 64px;
+  padding: 18px 0;
+  font-weight: 700;
+  font-size: 18px;
+  line-height: 1.4;
+  cursor: pointer;
+  list-style: none;
+}
+
+.n-faq summary::-webkit-details-marker {
+  display: none;
+}
+
+.n-faq summary > span {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 1.5px solid var(--ink);
+  font-weight: 500;
+  font-size: 20px;
+  line-height: 1;
+  transition: transform 160ms ease;
+}
+
+.n-faq details[open] summary > span {
+  transform: rotate(45deg);
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.n-faq details > p {
+  max-width: 720px;
+  padding: 0 52px 22px 0;
+  color: var(--muted);
+}
+
+/* Papel rasgado (solo franja azul final) */
+.torn-edge {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  height: 34px;
+  pointer-events: none;
+}
+
+.torn-edge-top {
+  bottom: 100%;
+  margin-bottom: -1px;
+}
+
+/* Saltar al contenido */
+.n-skip,
+.corp-skip {
+  position: fixed;
+  top: 10px;
+  left: 10px;
+  z-index: 200;
+  padding: 12px 18px;
+  border-radius: 10px;
+  background: var(--ink);
+  color: var(--white);
+  font-weight: 700;
+  transform: translateY(-160%);
+}
+
+.n-skip:focus,
+.corp-skip:focus {
+  transform: none;
+}
+
+/* Aviso de medición */
+.analytics-consent {
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  left: 16px;
+  z-index: 90;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px 20px;
+  max-width: 760px;
+  margin-inline: auto;
+  padding: 16px 18px;
+  border-radius: 16px;
+  background: var(--ink);
+  color: var(--paper);
+  box-shadow: var(--shadow);
+  font-size: 15px;
+}
+
+.analytics-consent p {
+  flex: 1 1 320px;
+}
+
+.analytics-consent a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.analytics-consent div {
+  display: flex;
+  gap: 8px;
+}
+
+.analytics-consent button {
+  min-height: 44px;
+  padding: 0 16px;
+  border: 1.5px solid var(--paper);
+  border-radius: 10px;
+  background: transparent;
+  font-weight: 700;
+}
+
+.analytics-consent button:last-child {
+  background: var(--paper);
+  color: var(--ink);
+}
+
+/* Botón fijo de WhatsApp (solo celular) */
+.wa-fab {
+  display: none;
+}
+
+@media (max-width: 900px) {
+  .wa-fab {
+    position: fixed;
+    right: 16px;
+    bottom: 16px;
+    z-index: 80;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    background: var(--blue);
+    color: var(--white);
+    box-shadow: 0 10px 24px -8px rgba(18, 18, 18, 0.5);
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(12px) scale(0.9);
+    transition:
+      opacity 180ms ease,
+      transform 180ms ease;
+  }
+
+  .wa-fab > span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+  }
+
+  .wa-fab.is-visible {
+    opacity: 1;
+    pointer-events: auto;
+    transform: none;
+  }
+
+  .analytics-consent ~ .wa-fab-region .wa-fab {
+    bottom: 140px;
+  }
+}
+
+@media (max-width: 900px) {
+  .n-section {
+    padding-block: 68px;
+  }
+
+  .n-section-head {
+    display: block;
+    margin-bottom: 28px;
+  }
+
+  .n-section-head > p {
+    margin-top: 14px;
+  }
+
+  h1 {
+    font-size: clamp(38px, 11vw, 52px);
+  }
+
+  h2 {
+    font-size: clamp(32px, 9vw, 44px);
+  }
+
+  .n-lead {
+    font-size: 17px;
+  }
+}
+
+@media (max-width: 600px) {
+  :root {
+    --gutter: 20px;
+  }
+
+  .n-btn,
+  .brand-btn,
+  .button {
+    width: 100%;
+  }
+
+  .n-btn-s {
+    width: auto;
+  }
+}

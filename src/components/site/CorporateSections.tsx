@@ -1,12 +1,11 @@
 import { Suspense } from "react";
-import { ArrowUpRight } from "lucide-react";
 import CommercialPackages from "./CommercialPackages";
 import HowWeWork from "./HowWeWork";
 import NeedFinder from "./NeedFinder";
-import TornEdge from "./TornEdge";
+import ServicesList from "./ServicesList";
 import WorksSection from "./WorksSection";
 import OrdersWhatsApp from "./OrdersWhatsApp";
-import "./corporate-sections.css";
+import "./home-sections.css";
 
 /* Preguntas de alguien que no sabe nada de tecnología */
 const faqs = [
@@ -59,46 +58,42 @@ const faqs = [
 
 export default function CorporateSections() {
   return (
-    <div className="corp-content">
+    <>
       <Suspense fallback={null}>
         <WorksSection />
       </Suspense>
-
+      <ServicesList />
       <Suspense fallback={null}>
         <OrdersWhatsApp />
       </Suspense>
-
       <Suspense fallback={null}>
         <NeedFinder />
       </Suspense>
-
       <Suspense fallback={null}>
         <CommercialPackages />
       </Suspense>
-
-      <Suspense fallback={null}>
-        <HowWeWork />
-      </Suspense>
+      <HowWeWork />
 
       <section
-        className="corp-section corp-faq"
+        className="n-section n-faq-section"
         id="preguntas"
-        aria-labelledby="corp-faq-title"
+        aria-labelledby="faq-title"
       >
-        <TornEdge fill="#F7F7F4" seed={31} />
-        <div className="corp-container corp-faq-grid">
+        <div className="n-wrap n-faq-grid">
           <div>
-            <p className="corp-kicker">Preguntas frecuentes</p>
-            <h2 id="corp-faq-title">Preguntá sin pena.</h2>
-            <p className="corp-faq-intro">
+            <p className="n-kicker">Preguntas frecuentes</p>
+            <h2 id="faq-title">
+              Preguntá <span className="b">sin pena.</span>
+            </h2>
+            <p className="n-muted n-faq-intro">
               Las dudas más comunes de quien empieza, respondidas en palabras
               simples.
             </p>
-            <a className="corp-text-link" href="#contacto">
-              Tengo otra pregunta <ArrowUpRight size={19} aria-hidden="true" />
+            <a className="n-link" href="#contacto">
+              Tengo otra pregunta
             </a>
           </div>
-          <div className="corp-faq-list">
+          <div className="n-faq">
             {faqs.map(({ question, answer }) => (
               <details key={question}>
                 <summary>
@@ -111,6 +106,6 @@ export default function CorporateSections() {
           </div>
         </div>
       </section>
-    </div>
+    </>
   );
 }

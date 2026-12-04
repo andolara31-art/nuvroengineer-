@@ -2,19 +2,17 @@ import {
   useEffect,
   useId,
   useState,
-  type CSSProperties,
   type FormEvent,
+  type MouseEvent as ReactMouseEvent,
 } from "react";
 import {
   ArrowUpRight,
   Bot,
   ChevronDown,
   Clapperboard,
-  AtSign,
   LayoutTemplate,
   Menu,
   MessageCircle,
-  Phone,
   QrCode,
   Search,
   ShoppingBag,
@@ -24,8 +22,7 @@ import {
   type LucideIcon,
 } from "lucide-react";
 import { BUSINESS_WHATSAPP_DISPLAY, whatsappUrl } from "../../lib/site";
-import PixelCrew from "./PixelCrew";
-import "./corporate-header.css";
+import "./site-header.css";
 
 type Solution = {
   name: string;
@@ -150,13 +147,13 @@ function ServiceSearch({ compact = false }: { compact?: boolean }) {
   }
   return (
     <div
-      className={`corp-search${compact ? " corp-search-compact" : ""}`}
+      className={`n-search${compact ? " n-search-compact" : ""}`}
       onKeyDown={(event) => {
         if (event.key === "Escape") setSubmittedQuery(null);
       }}
     >
-      <form className="corp-search-form" role="search" onSubmit={search}>
-        <label className="corp-sr-only" htmlFor={`${id}-query`}>
+      <form className="n-search-form" role="search" onSubmit={search}>
+        <label className="n-sr" htmlFor={`${id}-query`}>
           Buscar soluciones y recursos
         </label>
         <input
@@ -170,12 +167,12 @@ function ServiceSearch({ compact = false }: { compact?: boolean }) {
           autoComplete="off"
         />
         <button type="submit" aria-label="Buscar">
-          <Search size={20} strokeWidth={1.7} />
+          <Search size={19} strokeWidth={2} />
         </button>
       </form>
       {submittedQuery !== null && (
-        <div className="corp-search-results" id={`${id}-results`}>
-          <div className="corp-search-results-top">
+        <div className="n-search-results" id={`${id}-results`}>
+          <div className="n-search-top">
             <p role="status">
               {results.length
                 ? `${results.length} ${results.length === 1 ? "resultado" : "resultados"}${submittedQuery ? ` para “${submittedQuery}”` : " disponibles"}`
@@ -204,7 +201,7 @@ function ServiceSearch({ compact = false }: { compact?: boolean }) {
               ))}
             </ul>
           ) : (
-            <p className="corp-search-empty">
+            <p className="n-search-empty">
               Probá con “web”, “reseñas”, “Shopify” o “videos”. También podés{" "}
               <a href="/#contacto">contarnos qué necesitás</a>.
             </p>
@@ -215,20 +212,10 @@ function ServiceSearch({ compact = false }: { compact?: boolean }) {
   );
 }
 
-function Brand() {
-  return (
-    <a className="corp-brand" href="/" aria-label="NUVRO ENGINEER, inicio">
-      <span className="corp-brand-word">NUVRO ENGINEER</span>
-    </a>
-  );
-}
-
 function useCloseMenusOnOutsideClick() {
   useEffect(() => {
     const menus = () =>
-      document.querySelectorAll<HTMLDetailsElement>(
-        ".corp-solutions-menu[open], .corp-mobile-menu[open]",
-      );
+      document.querySelectorAll<HTMLDetailsElement>("details.n-menu[open]");
     const onClick = (event: MouseEvent) => {
       menus().forEach((menu) => {
         if (!menu.contains(event.target as Node)) menu.removeAttribute("open");
@@ -250,6 +237,20 @@ function useCloseMenusOnOutsideClick() {
   }, []);
 }
 
+const links = [
+  { href: "/#trabajos", label: "Trabajos" },
+  { href: "/#que-necesito", label: "¿Qué necesito?" },
+  { href: "/#paquetes", label: "Paquetes" },
+  { href: "/#proceso", label: "Cómo trabajamos" },
+  { href: "/#preguntas", label: "Preguntas" },
+];
+
+/* Cierra el menú del celular al tocar un enlace */
+function closeOnLink(event: ReactMouseEvent<HTMLElement>) {
+  if ((event.target as Element).closest("a"))
+    event.currentTarget.closest("details")?.removeAttribute("open");
+}
+
 export default function SiteHeader() {
   useCloseMenusOnOutsideClick();
   const contact = whatsappUrl(
@@ -257,161 +258,106 @@ export default function SiteHeader() {
   );
   return (
     <>
-      <a className="corp-skip" href="#contenido">
+      <a className="n-skip" href="#contenido">
         Saltar al contenido
       </a>
-      <aside className="corp-utility" aria-label="Contacto rápido">
-        <div className="corp-header-shell corp-utility-inner">
-          <span>
-            Hecho para negocios ticos.{" "}
-            <a className="pop-utility-new" href="/#que-necesito">
-              ¿Qué necesito? Descubrilo en 2 preguntas
-            </a>
-          </span>
-          <div>
-            <a
-              href={contact}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="Escribinos por WhatsApp"
-            >
-              <MessageCircle size={14} aria-hidden="true" /> WhatsApp
-            </a>
-            <a
-              href="https://www.instagram.com/nuvroengineer/"
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="Instagram @nuvroengineer"
-            >
-              <AtSign size={14} aria-hidden="true" /> nuvroengineer
-            </a>
-          </div>
-        </div>
-      </aside>
-      <header className="corp-header">
-        <div className="corp-header-shell corp-header-main">
-          <Brand />
-          <div className="corp-header-search">
-            <ServiceSearch />
-          </div>
-          <a
-            className="corp-header-contact"
-            href={contact}
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <span className="corp-phone-icon">
-              <Phone size={19} aria-hidden="true" />
-            </span>
-            <span>
-              <small>Hablemos de tu negocio</small>
-              <strong>{BUSINESS_WHATSAPP_DISPLAY}</strong>
-            </span>
+      <header className="n-header">
+        <div className="n-wrap n-header-row">
+          <a className="n-brand" href="/" aria-label="NUVRO ENGINEER, inicio">
+            NUVRO ENGINEER
           </a>
-          <details className="corp-mobile-menu">
-            <summary aria-label="Menú principal">
-              <Menu className="pop-menu-open" size={22} aria-hidden="true" />
-              <X className="pop-menu-close" size={22} aria-hidden="true" />
-              <span>Menú</span>
-            </summary>
-            <div
-              className="corp-mobile-panel"
-              onClick={(event) => {
-                if ((event.target as Element).closest("a")) {
-                  event.currentTarget
-                    .closest("details")
-                    ?.removeAttribute("open");
-                }
-              }}
-            >
-              <ServiceSearch compact />
-              <nav aria-label="Navegación principal móvil">
-                <a href="/">Inicio</a>
-                <details className="corp-mobile-solutions">
-                  <summary>
-                    Servicios <ChevronDown size={16} aria-hidden="true" />
-                  </summary>
-                  <div>
-                    {solutions.map(({ href, name, icon: Icon }) => (
-                      <a key={href} href={href}>
-                        <span className="pop-icon" aria-hidden="true">
-                          <Icon size={16} strokeWidth={1.8} />
-                        </span>
-                        <span className="pop-mobile-label">{name}</span>
-                        <ArrowUpRight size={15} aria-hidden="true" />
-                      </a>
-                    ))}
-                  </div>
-                </details>
-                <a href="/#trabajos">Trabajos</a>
-                <a href="/#que-necesito">¿Qué necesito?</a>
-                <a href="/#paquetes">Paquetes</a>
-                <a href="/#proceso">Cómo trabajamos</a>
-                <a href="/#preguntas">Preguntas</a>
-                <a href="/#contacto">Contacto</a>
-              </nav>
-              <a
-                className="corp-nav-cta"
-                href={contact}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                Hablemos <ArrowUpRight size={17} aria-hidden="true" />
-              </a>
-            </div>
-          </details>
-        </div>
-        <div className="corp-header-nav-border">
-          <div className="corp-header-shell corp-header-nav-row">
-            <nav className="corp-desktop-nav" aria-label="Navegación principal">
-              <details className="corp-solutions-menu">
-                <summary>
-                  Servicios <ChevronDown size={14} aria-hidden="true" />
-                </summary>
-                <div className="corp-solutions-panel">
-                  <p>
-                    Servicios
-                    <span className="pop-burst" aria-hidden="true">
-                      7
+
+          <nav className="n-nav" aria-label="Navegación principal">
+            <details className="n-menu n-services">
+              <summary>
+                Servicios <ChevronDown size={15} aria-hidden="true" />
+              </summary>
+              <div className="n-panel n-services-panel">
+                {solutions.map(({ href, name, description, icon: Icon }) => (
+                  <a key={href} href={href}>
+                    <span className="n-icon" aria-hidden="true">
+                      <Icon size={18} strokeWidth={2} />
                     </span>
-                  </p>
-                  {solutions.map(
-                    ({ href, name, description, icon: Icon }, index) => (
-                      <a
-                        key={href}
-                        href={href}
-                        style={{ "--i": index } as CSSProperties}
-                      >
-                        <span className="pop-icon" aria-hidden="true">
-                          <Icon size={18} strokeWidth={1.8} />
-                        </span>
-                        <span>
-                          <strong>{name}</strong>
-                          <small>{description}</small>
-                        </span>
-                        <ArrowUpRight size={17} aria-hidden="true" />
-                      </a>
-                    ),
-                  )}
-                </div>
-              </details>
-              <a href="/#trabajos">Trabajos</a>
-              <a href="/#que-necesito">¿Qué necesito?</a>
-              <a href="/#paquetes">Paquetes</a>
-              <a href="/#proceso">Cómo trabajamos</a>
-              <a href="/#preguntas">Preguntas</a>
-            </nav>
+                    <span>
+                      <strong>{name}</strong>
+                      <small>{description}</small>
+                    </span>
+                  </a>
+                ))}
+              </div>
+            </details>
+            {links.map((link) => (
+              <a key={link.href} href={link.href}>
+                {link.label}
+              </a>
+            ))}
+          </nav>
+
+          <div className="n-header-actions">
+            <details className="n-menu n-search-menu">
+              <summary aria-label="Buscar una solución">
+                <Search size={19} strokeWidth={2} aria-hidden="true" />
+              </summary>
+              <div className="n-panel n-search-panel">
+                <ServiceSearch />
+              </div>
+            </details>
             <a
-              className="corp-nav-cta"
+              className="n-btn n-btn-s n-header-cta"
               href={contact}
               target="_blank"
               rel="noopener noreferrer"
+              data-analytics-location="encabezado"
             >
-              Hablemos <ArrowUpRight size={16} aria-hidden="true" />
+              <MessageCircle size={17} aria-hidden="true" />
+              Escribinos
             </a>
+            <details className="n-menu n-mobile">
+              <summary aria-label="Menú principal">
+                <Menu className="n-open" size={22} aria-hidden="true" />
+                <X className="n-close" size={22} aria-hidden="true" />
+                <span>Menú</span>
+              </summary>
+              <div className="n-mobile-panel" onClick={closeOnLink}>
+                <ServiceSearch compact />
+                <nav aria-label="Navegación principal móvil">
+                  <a href="/">Inicio</a>
+                  <details className="n-mobile-services">
+                    <summary>
+                      Servicios <ChevronDown size={16} aria-hidden="true" />
+                    </summary>
+                    <div>
+                      {solutions.map(({ href, name, icon: Icon }) => (
+                        <a key={href} href={href}>
+                          <Icon size={17} strokeWidth={2} aria-hidden="true" />
+                          {name}
+                        </a>
+                      ))}
+                    </div>
+                  </details>
+                  {links.map((link) => (
+                    <a key={link.href} href={link.href}>
+                      {link.label}
+                    </a>
+                  ))}
+                  <a href="/#contacto">Contacto</a>
+                </nav>
+                <a
+                  className="n-btn"
+                  href={contact}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <MessageCircle size={18} aria-hidden="true" />
+                  Escribinos por WhatsApp
+                </a>
+                <p className="n-mobile-meta">
+                  {BUSINESS_WHATSAPP_DISPLAY} · @nuvroengineer
+                </p>
+              </div>
+            </details>
           </div>
         </div>
-        <PixelCrew />
       </header>
     </>
   );

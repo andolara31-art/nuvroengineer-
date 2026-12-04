@@ -15,13 +15,16 @@ const policyIndex = [
 export default function ServicePolicies() {
   return (
     <main id="contenido" className="service-policies">
-      <header className="shell policies-intro">
-        <nav aria-label="Ruta de navegación" className="policies-breadcrumb">
-          <a href="/">Inicio</a> <span aria-hidden="true">/</span>{" "}
-          <span>Políticas de servicio</span>
+      <header className="n-wrap policies-intro">
+        <nav aria-label="Ruta de navegación" className="n-crumbs">
+          <a href="/">Inicio</a>
+          <span aria-hidden="true">/</span>
+          <span aria-current="page">Políticas de servicio</span>
         </nav>
-        <p className="eyebrow">NUVRO ENGINEER / Cómo trabajamos</p>
-        <h1>Las cosas claras, desde el inicio.</h1>
+        <p className="n-kicker">NUVRO ENGINEER · Cómo trabajamos</p>
+        <h1>
+          Las cosas claras, <span className="b">desde el inicio.</span>
+        </h1>
         <p className="policies-lead">
           Qué necesitamos para empezar, cómo se entrega tu proyecto y qué pasa
           después. Estas condiciones generales acompañan la cotización; el
@@ -40,7 +43,7 @@ export default function ServicePolicies() {
         </div>
       </header>
 
-      <div className="shell policies-layout">
+      <div className="n-wrap policies-layout">
         <aside className="policies-index">
           <nav aria-label="En esta página">
             <p>EN ESTA PÁGINA</p>
@@ -249,11 +252,11 @@ export default function ServicePolicies() {
           </section>
 
           <div className="policies-next">
-            <p className="eyebrow">ATENCIÓN DIRECTA CON ANDERSON</p>
+            <p className="n-kicker">Atención directa con Anderson</p>
             <h2 className="title-question">¿Hay algo que querés aclarar?</h2>
             <p>Hablemos del alcance antes de que tomés una decisión.</p>
             <a
-              className="button"
+              className="n-btn n-btn-light"
               href={whatsappUrl(
                 "Hola Anderson, quiero aclarar una condición de servicio antes de cotizar mi proyecto.",
               )}

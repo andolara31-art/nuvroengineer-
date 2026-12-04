@@ -1,5 +1,4 @@
 import { useState } from "react";
-import TornEdge from "./TornEdge";
 import { whatsappUrl } from "../../lib/site";
 import { trackEvent } from "../../lib/analytics";
 import "./learning.css";
@@ -27,30 +26,26 @@ export default function LearningSection() {
 
   return (
     <section
-      className="section learn"
+      className="n-section learn"
       id="aprende"
       aria-labelledby="learn-title"
     >
-      <TornEdge fill="#ECECE8" seed={37} />
-      <div className="shell">
-        <div className="section-head learn-head">
+      <div className="n-wrap">
+        <div className="n-section-head">
           <div>
-            <p className="eyebrow">
-              <span aria-hidden="true" />
-              05 / Aprendé y aplicá
-            </p>
+            <p className="n-kicker">Aprendé y aplicá</p>
             <h2 id="learn-title">
-              IA y automatizaciones. <span>Para tu negocio.</span>
+              IA y automatizaciones. <span className="b">Para tu negocio.</span>
             </h2>
           </div>
-          <p className="section-sub">
+          <p>
             No se trata de usar más herramientas. Se trata de entender qué te
             pueden resolver. Empezá con estos ejemplos, sin enredos.
           </p>
         </div>
 
         <div className="learn-grid">
-          <article className="learn-card">
+          <article className="n-card learn-card">
             <div className="learn-card-label">
               <span>01 / INTELIGENCIA ARTIFICIAL</span>
               <span aria-hidden="true">↗</span>
@@ -89,7 +84,7 @@ export default function LearningSection() {
             </details>
           </article>
 
-          <article className="learn-card">
+          <article className="n-card learn-card">
             <div className="learn-card-label">
               <span>02 / AUTOMATIZACIONES</span>
               <span aria-hidden="true">↗</span>
@@ -134,7 +129,7 @@ export default function LearningSection() {
             </details>
           </article>
 
-          <article className="learn-card">
+          <article className="n-card learn-card">
             <div className="learn-card-label">
               <span>03 / CRITERIO PARA EMPEZAR</span>
               <span aria-hidden="true">↗</span>
@@ -178,7 +173,7 @@ export default function LearningSection() {
           </article>
         </div>
 
-        <p className="directory-guide">
+        <p className="learn-guide">
           <a href="/guias/ia-y-automatizacion-para-pymes">
             Leé la guía completa para empezar con IA y automatización →
           </a>
@@ -190,7 +185,7 @@ export default function LearningSection() {
             <strong>Aplicarlo con sentido es lo que sigue.</strong>
           </p>
           <a
-            className="button"
+            className="n-btn"
             href={whatsappUrl(
               "Hola NUVRO, quiero aprender a aplicar IA y automatizaciones en mi negocio.",
             )}

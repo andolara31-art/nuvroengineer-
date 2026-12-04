@@ -1,6 +1,5 @@
 import { useEffect, useState } from "react";
 import { getAnalyticsConsent, setAnalyticsConsent } from "../../lib/analytics";
-import "./site-expansion.css";
 
 export default function AnalyticsConsent() {
   const [visible, setVisible] = useState(false);

@@ -1,0 +1,312 @@
+.n-contact-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+  gap: 56px;
+  align-items: start;
+}
+
+.n-contact-lead {
+  margin: 22px 0 26px;
+}
+
+.n-contact-process {
+  display: grid;
+  gap: 8px;
+  padding: 20px 0;
+  border-block: 1px solid var(--line);
+}
+
+.n-contact-process p:first-child {
+  color: var(--blue);
+  font: 700 12.5px Inter, "Inter Fallback", Arial, sans-serif;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.n-contact-process .n-link {
+  justify-self: start;
+}
+
+.n-contact-direct {
+  display: grid;
+  justify-items: start;
+  gap: 12px;
+  margin-top: 26px;
+}
+
+.n-contact-number {
+  font: 400 34px/1.1 var(--display);
+}
+
+.n-contact-hours {
+  display: grid;
+  gap: 4px;
+  padding: 0;
+  list-style: none;
+  color: var(--muted);
+  font-size: 15px;
+}
+
+.n-contact-location {
+  color: var(--muted);
+  font-size: 15px;
+}
+
+/* Formulario */
+.n-form {
+  display: grid;
+  gap: 22px;
+  padding: 30px;
+  border: 1px solid var(--line);
+  border-radius: 24px;
+  background: var(--paper-2);
+}
+
+.n-form-head h3 {
+  font: 400 30px/1.1 var(--display);
+  text-transform: uppercase;
+}
+
+.n-form-head p {
+  margin-top: 6px;
+  color: var(--muted);
+  font-size: 15px;
+}
+
+.nf-step {
+  display: grid;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.nf-step legend,
+.nf-step-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 12px;
+  padding: 0;
+  font-weight: 700;
+  font-size: 16.5px;
+}
+
+.nf-step-number {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--blue);
+  color: var(--white);
+  font-size: 14px;
+}
+
+.nf-optional {
+  color: var(--muted);
+  font-weight: 500;
+}
+
+.nf-service-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.nf-service {
+  position: relative;
+  display: grid;
+  grid-template-columns: 34px minmax(0, 1fr) 20px;
+  gap: 10px;
+  align-items: center;
+  min-height: 52px;
+  padding: 8px 12px;
+  border: 1.5px solid var(--line);
+  border-radius: 12px;
+  background: var(--white);
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.nf-service:hover {
+  border-color: var(--ink);
+}
+
+.nf-service input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.nf-service:has(input:focus-visible) {
+  outline: 3px solid var(--blue);
+  outline-offset: 2px;
+}
+
+.nf-service-icon {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  background: var(--well);
+  color: var(--blue);
+}
+
+.nf-service-icon svg {
+  width: 18px;
+  height: 18px;
+}
+
+.nf-service-check {
+  display: grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  border: 1.5px solid var(--line-2);
+  border-radius: 50%;
+  color: transparent;
+}
+
+.nf-service.is-checked {
+  border-color: var(--blue);
+  background: #eef1fe;
+}
+
+.nf-service.is-checked .nf-service-check {
+  border-color: var(--blue);
+  background: var(--blue);
+  color: var(--white);
+}
+
+.n-form-pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.n-form label:not(.nf-service):not(.nf-step-title) {
+  display: block;
+  margin-bottom: 6px;
+  font-weight: 600;
+  font-size: 14.5px;
+}
+
+.n-form input:not([type="radio"]),
+.n-form textarea {
+  width: 100%;
+  min-height: 50px;
+  padding: 12px 14px;
+  border: 1.5px solid var(--line-2);
+  border-radius: 12px;
+  background: var(--white);
+  font-size: 16px;
+}
+
+.n-form textarea {
+  resize: vertical;
+  line-height: 1.5;
+}
+
+.n-form input:focus,
+.n-form textarea:focus {
+  border-color: var(--blue);
+  outline: 3px solid rgba(32, 70, 240, 0.25);
+  outline-offset: 0;
+}
+
+.nf-ideas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.nf-idea {
+  min-height: 40px;
+  padding: 6px 12px;
+  border: 1px dashed var(--line-2);
+  border-radius: 10px;
+  background: transparent;
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 600;
+  text-align: left;
+}
+
+.nf-idea:hover {
+  border-style: solid;
+  border-color: var(--blue);
+  color: var(--blue);
+}
+
+.nf-count {
+  color: var(--muted);
+  font-size: 13.5px;
+}
+
+.contact-form-note {
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.55;
+}
+
+.contact-form-note a {
+  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.n-form-submit {
+  justify-self: start;
+}
+
+.contact-ready {
+  display: grid;
+  gap: 12px;
+  padding: 18px;
+  border-radius: 16px;
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.contact-ready .n-btn {
+  justify-self: start;
+}
+
+@media (max-width: 900px) {
+  .n-contact-grid {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+
+  .n-form {
+    padding: 20px;
+    border-radius: 20px;
+  }
+}
+
+@media (max-width: 520px) {
+  .n-form-pair {
+    grid-template-columns: 1fr;
+  }
+
+  .nf-service {
+    grid-template-columns: minmax(0, 1fr) 18px;
+    min-height: 48px;
+    padding: 8px 10px;
+    font-size: 14px;
+    line-height: 1.25;
+  }
+
+  .nf-service-icon {
+    display: none;
+  }
+
+  .n-form-submit,
+  .contact-ready .n-btn {
+    justify-self: stretch;
+  }
+}
